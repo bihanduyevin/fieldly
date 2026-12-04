@@ -29,6 +29,20 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Forward auth callback parameters that land on / or /reset-password to /auth/callback
+  if (
+    (request.nextUrl.pathname === "/" || request.nextUrl.pathname === "/reset-password") &&
+    (request.nextUrl.searchParams.has("code") ||
+      (request.nextUrl.searchParams.has("token_hash") && request.nextUrl.searchParams.has("type")))
+  ) {
+    const callbackUrl = request.nextUrl.clone();
+    if (request.nextUrl.pathname === "/reset-password" && !callbackUrl.searchParams.has("next")) {
+      callbackUrl.searchParams.set("next", "/reset-password");
+    }
+    callbackUrl.pathname = "/auth/callback";
+    return NextResponse.redirect(callbackUrl);
+  }
+
   // If Supabase is not configured, allow client-side opt-in demo mode / configuration screen to handle routing
   if (!supabaseUrl || !supabaseKey) {
     return NextResponse.next();

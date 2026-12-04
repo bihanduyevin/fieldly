@@ -117,6 +117,8 @@ export interface UserProfile {
   avatar_url?: string | null;
   appearance: "light" | "dark" | "system";
   google_linked?: boolean;
+  has_password?: boolean;
+  auth_providers?: string[];
   is_anonymous?: boolean;
 }
 

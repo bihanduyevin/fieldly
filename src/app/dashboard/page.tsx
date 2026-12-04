@@ -486,7 +486,11 @@ export default function DashboardPage() {
                     </td>
                     <td className="py-3.5 pr-4 whitespace-nowrap">
                       <span className="inline-flex items-center gap-2">
-                        <UserAvatar name={sub.collector_name} size={26} />
+                        <UserAvatar
+                          name={sub.collector_name}
+                          src={sub.collector_id === user?.id ? user?.avatar_url : undefined}
+                          size={26}
+                        />
                         <span className="text-[var(--text-primary)]">{sub.collector_name}</span>
                       </span>
                     </td>

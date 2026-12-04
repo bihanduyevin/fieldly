@@ -33,6 +33,7 @@ Fieldly is an independent Next.js + TypeScript + Tailwind CSS + Supabase web app
    - `supabase/migrations/20261204073059_fieldly_rls_and_rpcs.sql`
    - `supabase/migrations/20261204073411_fieldly_harden_rpc_grants.sql`
    - `supabase/migrations/20261204083210_fieldly_fix_projects_select_rls.sql`
+   - `supabase/migrations/20261204101721_fieldly_google_profile_avatar_trigger.sql`
 
    Using Supabase CLI:
    ```bash

@@ -3,25 +3,51 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Lock, Mail, Sparkles, AlertCircle, KeyRound } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  KeyRound,
+  Lock,
+  Mail,
+  RefreshCw,
+  Sparkles,
+} from "lucide-react";
+import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { useFieldly } from "@/context/FieldlyContext";
+import { formatAuthProviderError } from "@/lib/auth-urls";
 
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const returnTo = params.get("returnTo") ?? "/dashboard";
   const expired = params.get("expired") === "1";
+  const confirmed = params.get("confirmed") === "1";
   const urlError = params.get("error");
 
-  const { supabaseConfigured, signInWithEmail, signInWithGoogle, enterDemoWorkspace } = useFieldly();
+  const {
+    supabaseConfigured,
+    signInWithEmail,
+    resendConfirmationEmail,
+    signInWithGoogle,
+    enterDemoWorkspace,
+  } = useFieldly();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(
-    expired ? "Your session expired. Sign in again to continue." : urlError
+    expired
+      ? "Your session expired. Sign in again to continue."
+      : urlError
+        ? formatAuthProviderError(urlError)
+        : null
   );
+
+  const isUnconfirmedError = Boolean(error && error.toLowerCase().includes("not confirmed"));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,6 +61,7 @@ function LoginForm() {
     }
     setBusy(true);
     setError(null);
+    setResendMessage(null);
     const res = await signInWithEmail(email, password);
     setBusy(false);
     if (res.error) {
@@ -45,9 +72,26 @@ function LoginForm() {
     router.push(safeTarget);
   };
 
+  const handleResend = async () => {
+    if (!email.includes("@")) {
+      setError("Enter your account email above before resending confirmation.");
+      return;
+    }
+    setResending(true);
+    setResendMessage(null);
+    const res = await resendConfirmationEmail(email);
+    setResending(false);
+    if (res.error) {
+      setError(res.error);
+    } else {
+      setResendMessage(`A fresh confirmation link has been sent to ${email.trim()}.`);
+    }
+  };
+
   const handleGoogle = async () => {
     setBusy(true);
     setError(null);
+    setResendMessage(null);
     const res = await signInWithGoogle(false);
     setBusy(false);
     if (res.error) setError(res.error);
@@ -68,7 +112,7 @@ function LoginForm() {
         </Link>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-10">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         <div className="fieldly-card w-full max-w-md p-8">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-soft-blue)] text-[var(--text-primary)]">
             <Lock className="h-5 w-5" />
@@ -85,13 +129,48 @@ function LoginForm() {
             </div>
           )}
 
+          {confirmed && (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2 rounded-2xl bg-[var(--status-verified-bg)] p-3.5 text-xs font-medium text-[var(--status-verified-text)]"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>
+                Email confirmed! Your Fieldly account is verified. Sign in with your email and password to continue.
+              </span>
+            </div>
+          )}
+
+          {resendMessage && (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2 rounded-2xl bg-[var(--status-verified-bg)] p-3.5 text-xs font-medium text-[var(--status-verified-text)]"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>{resendMessage}</span>
+            </div>
+          )}
+
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-start gap-2 rounded-2xl bg-[var(--status-danger-bg)] p-3.5 text-xs font-medium text-[var(--status-danger-text)]"
+              className="mt-4 space-y-2.5 rounded-2xl bg-[var(--status-danger-bg)] p-3.5 text-xs font-medium text-[var(--status-danger-text)]"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <div className="flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>{error}</span>
+              </div>
+              {isUnconfirmedError && supabaseConfigured && (
+                <button
+                  type="button"
+                  disabled={resending}
+                  onClick={() => void handleResend()}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-[#111318] hover:bg-white disabled:opacity-50 transition"
+                >
+                  <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
+                  {resending ? "Sending…" : "Resend confirmation email"}
+                </button>
+              )}
             </div>
           )}
 
@@ -195,6 +274,10 @@ function LoginForm() {
             </button>
           </div>
         </div>
+
+        <footer className="mt-6 pb-4">
+          <DeveloperCredit variant="auth" />
+        </footer>
       </main>
     </div>
   );

@@ -20,6 +20,7 @@ import {
   Timer,
 } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
+import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { StatusBadge, UserAvatar } from "@/components/StatusBadge";
 import { useFieldly } from "@/context/FieldlyContext";
 
@@ -546,8 +547,13 @@ export default function HomePage() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-[#E1E7EF] py-5 text-center text-xs text-[#606A78]">
-          © {new Date().getFullYear()} Fieldly GIS & Field Surveys. Map data © OpenStreetMap contributors & CARTO.
+        <div className="border-t border-[#E1E7EF] px-5 sm:px-8 py-5">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#606A78]">
+            <p className="text-center sm:text-left">
+              © {new Date().getFullYear()} Fieldly GIS &amp; Field Surveys. Map data © OpenStreetMap contributors &amp; Esri.
+            </p>
+            <DeveloperCredit variant="footer" />
+          </div>
         </div>
       </footer>
     </div>

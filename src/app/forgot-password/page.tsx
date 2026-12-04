@@ -1,17 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
+import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { useFieldly } from "@/context/FieldlyContext";
 
-export default function ForgotPasswordPage() {
+function ForgotPasswordForm() {
+  const params = useSearchParams();
+  const urlError = params.get("error");
   const { sendPasswordReset } = useFieldly();
+
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    urlError === "cross_browser_reset"
+      ? "That recovery link was opened in a different browser from where it was requested. Request a fresh link on this device to reset your password."
+      : urlError
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +43,7 @@ export default function ForgotPasswordPage() {
           Back to Log in
         </Link>
       </header>
-      <main className="flex-1 flex items-center justify-center px-4">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         <div className="fieldly-card w-full max-w-md p-8">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-soft-blue)]">
             <Mail className="h-5 w-5" />
@@ -79,7 +88,18 @@ export default function ForgotPasswordPage() {
             </form>
           )}
         </div>
+        <footer className="mt-6 pb-4">
+          <DeveloperCredit variant="auth" />
+        </footer>
       </main>
     </div>
+  );
+}
+
+export default function ForgotPasswordPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen fieldly-marketing-bg" />}>
+      <ForgotPasswordForm />
+    </Suspense>
   );
 }

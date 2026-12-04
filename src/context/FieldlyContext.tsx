@@ -24,6 +24,8 @@ import {
 } from "@/lib/domain";
 import { createFictionalDemoDataset } from "@/lib/demo-seed";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { formatAuthProviderError, getBrowserAuthOrigin } from "@/lib/auth-urls";
+import { sanitizeImageToJpeg } from "@/lib/media";
 import {
   deleteAudioClipBlob,
   deleteLocalDraft,
@@ -63,12 +65,16 @@ interface FieldlyContextValue {
   exitDemoWorkspace: () => void;
   signInWithEmail: (email: string, password: string) => Promise<{ error?: string }>;
   registerWithEmail: (email: string, password: string, displayName: string) => Promise<{ error?: string; needsConfirmation?: boolean }>;
+  resendConfirmationEmail: (email: string) => Promise<{ error?: string }>;
   signInWithGoogle: (link?: boolean) => Promise<{ error?: string }>;
   sendPasswordReset: (email: string) => Promise<{ error?: string }>;
   updatePassword: (newPassword: string) => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
   joinProjectWithCode: (code: string, displayName: string, useSignedInAccount?: boolean) => Promise<{ projectId?: string; error?: string }>;
   updateProfile: (updates: Partial<Pick<UserProfile, "display_name" | "bio" | "avatar_url" | "avatar_path">>) => Promise<{ error?: string }>;
+  uploadAvatar: (file: File, onProgress?: (percent: number) => void) => Promise<{ error?: string }>;
+  removeAvatar: () => Promise<{ error?: string }>;
+  refreshAvatarUrl: () => Promise<void>;
 
   // Projects
   createProject: (input: {
@@ -172,6 +178,27 @@ function generateHexInvite(): string {
     for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
   }
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+const AVATAR_SIGNED_URL_TTL_SECONDS = 3600;
+const ALLOWED_AVATAR_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_RAW_AVATAR_BYTES = 8 * 1024 * 1024;
+const MAX_ENCODED_AVATAR_BYTES = 2 * 1024 * 1024;
+
+async function resolveAvatarUrl(
+  supabase: NonNullable<ReturnType<typeof getSupabaseBrowserClient>>,
+  avatarPath: string | null | undefined
+): Promise<string | null> {
+  if (!avatarPath) return null;
+  if (avatarPath.startsWith("https://")) return avatarPath;
+  if (avatarPath.startsWith("account/")) {
+    const { data, error } = await supabase.storage
+      .from("fieldly-media")
+      .createSignedUrl(avatarPath, AVATAR_SIGNED_URL_TTL_SECONDS);
+    if (error || !data?.signedUrl) return null;
+    return data.signedUrl;
+  }
+  return null;
 }
 
 export function FieldlyProvider({ children }: { children: React.ReactNode }) {
@@ -294,18 +321,26 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
       .eq("id", authUser.id)
       .maybeSingle();
 
+    const storedAvatarPath = prof?.avatar_path ?? null;
+    const resolvedAvatarUrl = await resolveAvatarUrl(supabase, storedAvatarPath);
+    const providers = (authUser.identities ?? []).map((i) => i.provider);
+
     const userProfile: UserProfile = {
       id: authUser.id,
       email: authUser.email ?? "",
       display_name:
         prof?.display_name ??
         (authUser.user_metadata?.full_name as string | undefined) ??
+        (authUser.user_metadata?.name as string | undefined) ??
         authUser.email?.split("@")[0] ??
         "Fieldly User",
       bio: prof?.bio ?? "",
-      avatar_path: prof?.avatar_path ?? null,
+      avatar_path: storedAvatarPath,
+      avatar_url: resolvedAvatarUrl,
       appearance: (prof?.appearance as UserProfile["appearance"]) ?? "light",
-      google_linked: (authUser.identities ?? []).some((i) => i.provider === "google"),
+      google_linked: providers.includes("google"),
+      has_password: providers.includes("email"),
+      auth_providers: providers,
       is_anonymous: Boolean(authUser.is_anonymous),
     };
     setUser(userProfile);
@@ -619,7 +654,8 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
     if (!supabase) {
       return { error: "Supabase is not configured. Add environment variables in .env.local first." };
     }
-    const redirectTo = `${window.location.origin}/auth/callback?next=/dashboard`;
+    const origin = getBrowserAuthOrigin();
+    const redirectTo = `${origin}/auth/callback`;
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -634,31 +670,56 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
     return {};
   }, [loadSupabaseData]);
 
+  const resendConfirmationEmail = useCallback(async (email: string) => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return { error: "Supabase is not configured." };
+    const cleanEmail = email.trim();
+    if (!cleanEmail) return { error: "Enter your email address first." };
+    const origin = getBrowserAuthOrigin();
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: cleanEmail,
+      options: {
+        emailRedirectTo: `${origin}/auth/callback`,
+      },
+    });
+    if (error) return { error: error.message };
+    return {};
+  }, []);
+
   const signInWithGoogle = useCallback(async (link = false) => {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return { error: "Supabase is not configured." };
-    const redirectTo = `${window.location.origin}/auth/callback?next=/dashboard`;
+    const origin = getBrowserAuthOrigin();
+    const redirectTo = `${origin}/auth/callback`;
     if (link) {
       const { error } = await supabase.auth.linkIdentity({
         provider: "google",
-        options: { redirectTo },
+        options: {
+          redirectTo,
+          queryParams: { prompt: "select_account" },
+        },
       });
-      if (error) return { error: error.message };
+      if (error) return { error: formatAuthProviderError(error.message) };
       return {};
     }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo },
+      options: {
+        redirectTo,
+        queryParams: { prompt: "select_account" },
+      },
     });
-    if (error) return { error: error.message };
+    if (error) return { error: formatAuthProviderError(error.message) };
     return {};
   }, []);
 
   const sendPasswordReset = useCallback(async (email: string) => {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return { error: "Supabase is not configured." };
+    const origin = getBrowserAuthOrigin();
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+      redirectTo: `${origin}/reset-password`,
     });
     if (error) return { error: error.message };
     return {};
@@ -738,21 +799,196 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
       }
       const supabase = getSupabaseBrowserClient();
       if (!supabase) return { error: "Supabase not configured." };
+      const nextDisplayName = updates.display_name ?? user.display_name;
+      const nextAvatarPath = updates.avatar_path !== undefined ? updates.avatar_path : user.avatar_path;
       const { error } = await supabase
         .from("profiles")
         .update({
-          display_name: updates.display_name ?? user.display_name,
+          display_name: nextDisplayName,
           bio: updates.bio ?? user.bio,
-          avatar_path: updates.avatar_path !== undefined ? updates.avatar_path : user.avatar_path,
+          avatar_path: nextAvatarPath,
           updated_at: new Date().toISOString(),
         })
         .eq("id", user.id);
       if (error) return { error: error.message };
+      // Best-effort sync of display_name and avatar_path on active project memberships
+      await supabase
+        .from("project_members")
+        .update({
+          display_name: nextDisplayName,
+          avatar_path: nextAvatarPath,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("user_id", user.id);
       await loadSupabaseData();
       return {};
     },
     [user, mode, commitDemo, loadSupabaseData]
   );
+
+  const refreshAvatarUrl = useCallback(async () => {
+    if (mode !== "supabase" || !user?.avatar_path || !user.avatar_path.startsWith("account/")) {
+      return;
+    }
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+    const freshUrl = await resolveAvatarUrl(supabase, user.avatar_path);
+    if (freshUrl) {
+      setUser((prev) => (prev && prev.id === user.id ? { ...prev, avatar_url: freshUrl } : prev));
+    }
+  }, [mode, user?.id, user?.avatar_path]);
+
+  // Periodically refresh expiring private avatar signed URLs during long sessions
+  useEffect(() => {
+    if (mode !== "supabase" || !user?.avatar_path || !user.avatar_path.startsWith("account/")) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      void refreshAvatarUrl();
+    }, 45 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, [mode, user?.avatar_path, refreshAvatarUrl]);
+
+  const uploadAvatar = useCallback(
+    async (file: File, onProgress?: (percent: number) => void) => {
+      if (!user) return { error: "Sign in to update your profile image." };
+      if (!ALLOWED_AVATAR_TYPES.has(file.type)) {
+        return { error: "Unsupported image format. Please choose a JPEG, PNG, or WebP image." };
+      }
+      if (file.size > MAX_RAW_AVATAR_BYTES) {
+        return { error: "Image is too large. Choose an image smaller than 8 MB." };
+      }
+
+      onProgress?.(20);
+      let sanitizedBlob: Blob;
+      try {
+        sanitizedBlob = await sanitizeImageToJpeg(file, 512);
+      } catch {
+        return { error: "Could not read that image file. Please try another JPEG, PNG, or WebP image." };
+      }
+
+      if (sanitizedBlob.size > MAX_ENCODED_AVATAR_BYTES) {
+        return { error: "Processed avatar exceeds the 2 MB storage limit. Choose a simpler or smaller image." };
+      }
+
+      onProgress?.(45);
+
+      if (mode === "demo") {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => (typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Read failed")));
+          reader.onerror = () => reject(new Error("Read failed"));
+          reader.readAsDataURL(sanitizedBlob);
+        });
+        onProgress?.(90);
+        commitDemo({
+          profile: {
+            ...user,
+            avatar_path: `demo/${user.id}/avatar-${Date.now()}.jpg`,
+            avatar_url: dataUrl,
+          },
+        });
+        onProgress?.(100);
+        return {};
+      }
+
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) return { error: "Supabase not configured." };
+
+      const previousPath = user.avatar_path;
+      const newPath = `account/${user.id}/avatar-${Date.now()}-${makeId().slice(0, 8)}.jpg`;
+
+      // 1. Upload new object first — previous avatar stays intact if upload fails
+      const { error: uploadErr } = await supabase.storage
+        .from("fieldly-media")
+        .upload(newPath, sanitizedBlob, {
+          contentType: "image/jpeg",
+          cacheControl: "3600",
+          upsert: false,
+        });
+      if (uploadErr) {
+        return { error: `Avatar upload failed: ${uploadErr.message}` };
+      }
+      onProgress?.(75);
+
+      // 2. Persist durable storage path on profile — rollback uploaded file if DB write fails
+      const { error: dbErr } = await supabase
+        .from("profiles")
+        .update({
+          avatar_path: newPath,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", user.id);
+
+      if (dbErr) {
+        await supabase.storage.from("fieldly-media").remove([newPath]).catch(() => {});
+        return { error: `Could not save profile avatar: ${dbErr.message}` };
+      }
+
+      // Best-effort sync on project memberships
+      await supabase
+        .from("project_members")
+        .update({ avatar_path: newPath, updated_at: new Date().toISOString() })
+        .eq("user_id", user.id);
+
+      onProgress?.(90);
+
+      // 3. Sign new private URL and update state immediately
+      const freshUrl = await resolveAvatarUrl(supabase, newPath);
+      setUser((prev) =>
+        prev && prev.id === user.id
+          ? { ...prev, avatar_path: newPath, avatar_url: freshUrl }
+          : prev
+      );
+
+      // 4. Clean up replaced private avatar object after new one is confirmed live
+      if (previousPath && previousPath.startsWith(`account/${user.id}/`) && previousPath !== newPath) {
+        await supabase.storage.from("fieldly-media").remove([previousPath]).catch(() => {});
+      }
+
+      onProgress?.(100);
+      return {};
+    },
+    [user, mode, commitDemo]
+  );
+
+  const removeAvatar = useCallback(async () => {
+    if (!user) return { error: "Sign in to update your profile image." };
+
+    if (mode === "demo") {
+      commitDemo({
+        profile: { ...user, avatar_path: null, avatar_url: null },
+      });
+      return {};
+    }
+
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return { error: "Supabase not configured." };
+
+    const previousPath = user.avatar_path;
+    const { error: dbErr } = await supabase
+      .from("profiles")
+      .update({ avatar_path: null, updated_at: new Date().toISOString() })
+      .eq("id", user.id);
+    if (dbErr) {
+      return { error: `Could not remove profile avatar: ${dbErr.message}` };
+    }
+
+    await supabase
+      .from("project_members")
+      .update({ avatar_path: null, updated_at: new Date().toISOString() })
+      .eq("user_id", user.id);
+
+    setUser((prev) =>
+      prev && prev.id === user.id ? { ...prev, avatar_path: null, avatar_url: null } : prev
+    );
+
+    if (previousPath && previousPath.startsWith(`account/${user.id}/`)) {
+      await supabase.storage.from("fieldly-media").remove([previousPath]).catch(() => {});
+    }
+
+    return {};
+  }, [user, mode, commitDemo]);
 
   // Projects CRUD
   const createProject = useCallback(
@@ -1927,12 +2163,16 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
       exitDemoWorkspace,
       signInWithEmail,
       registerWithEmail,
+      resendConfirmationEmail,
       signInWithGoogle,
       sendPasswordReset,
       updatePassword,
       signOut,
       joinProjectWithCode,
       updateProfile,
+      uploadAvatar,
+      removeAvatar,
+      refreshAvatarUrl,
       createProject,
       updateProject,
       duplicateProject,
@@ -1987,12 +2227,16 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
       exitDemoWorkspace,
       signInWithEmail,
       registerWithEmail,
+      resendConfirmationEmail,
       signInWithGoogle,
       sendPasswordReset,
       updatePassword,
       signOut,
       joinProjectWithCode,
       updateProfile,
+      uploadAvatar,
+      removeAvatar,
+      refreshAvatarUrl,
       createProject,
       updateProject,
       duplicateProject,

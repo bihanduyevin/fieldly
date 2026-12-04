@@ -33,6 +33,7 @@ import {
 function SubmissionsExplorer() {
   const params = useSearchParams();
   const {
+    user,
     projects,
     surveys,
     submissions,
@@ -316,7 +317,11 @@ function SubmissionsExplorer() {
                 </td>
                 <td className="py-3.5 pr-4 whitespace-nowrap">
                   <span className="inline-flex items-center gap-2">
-                    <UserAvatar name={sub.collector_name} size={24} />
+                    <UserAvatar
+                      name={sub.collector_name}
+                      src={sub.collector_id === user?.id ? user?.avatar_url : undefined}
+                      size={24}
+                    />
                     {sub.collector_name}
                   </span>
                 </td>

@@ -68,6 +68,7 @@ export function AppShell({
     syncNow,
     signOut,
     enterDemoWorkspace,
+    refreshAvatarUrl,
   } = useFieldly();
 
   const [notifOpen, setNotifOpen] = useState(false);
@@ -227,7 +228,7 @@ export function AppShell({
             href="/settings"
             className="flex items-center gap-3 rounded-2xl p-2 hover:bg-[var(--bg-soft-blue)]/50 transition"
           >
-            <UserAvatar name={user.display_name} src={user.avatar_url} size={38} />
+            <UserAvatar name={user.display_name} src={user.avatar_url} size={38} onImageError={() => void refreshAvatarUrl()} />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[var(--text-primary)] truncate">
                 {user.display_name}
@@ -371,7 +372,7 @@ export function AppShell({
               </div>
 
               <Link href="/settings" aria-label="Account profile and settings">
-                <UserAvatar name={user.display_name} src={user.avatar_url} size={38} />
+                <UserAvatar name={user.display_name} src={user.avatar_url} size={38} onImageError={() => void refreshAvatarUrl()} />
               </Link>
             </div>
           </div>

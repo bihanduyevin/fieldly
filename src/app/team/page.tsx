@@ -9,7 +9,7 @@ import { useFieldly } from "@/context/FieldlyContext";
 import { ProjectRole, canManageProject, formatRelativeTime } from "@/lib/domain";
 
 export default function TeamPage() {
-  const { projects, members, activities, updateMemberRole, revokeMember } = useFieldly();
+  const { user, projects, members, activities, updateMemberRole, revokeMember } = useFieldly();
 
   return (
     <AppShell breadcrumb="Team">
@@ -73,7 +73,11 @@ export default function TeamPage() {
                   {projMembers.map((m) => (
                     <div key={`${proj.id}-${m.user_id}`} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <UserAvatar name={m.display_name} size={34} />
+                        <UserAvatar
+                          name={m.display_name}
+                          src={m.user_id === user?.id ? user?.avatar_url : undefined}
+                          size={34}
+                        />
                         <div>
                           <p className="text-sm font-bold">
                             {m.display_name}

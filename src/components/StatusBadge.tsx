@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 
 const STYLES: Record<string, { bg: string; text: string; label: string }> = {
   submitted: { bg: "var(--status-submitted-bg)", text: "var(--status-submitted-text)", label: "Submitted" },
@@ -39,11 +41,19 @@ export function UserAvatar({
   name,
   src,
   size = 36,
+  onImageError,
 }: {
   name: string;
   src?: string | null;
   size?: number;
+  onImageError?: () => void;
 }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   const initials = (name || "U")
     .trim()
     .split(/\s+/)
@@ -51,14 +61,19 @@ export function UserAvatar({
     .map((s) => s[0]?.toUpperCase() ?? "")
     .join("");
 
-  if (src) {
+  if (src && !failed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={src}
-        alt={name}
+        alt={`${name || "User"} profile picture`}
+        referrerPolicy="no-referrer"
+        onError={() => {
+          setFailed(true);
+          onImageError?.();
+        }}
         style={{ width: size, height: size }}
-        className="rounded-full object-cover border border-[var(--border-subtle)] shrink-0"
+        className="rounded-full object-cover border border-[var(--border-subtle)] bg-[var(--bg-soft-blue)] shrink-0"
       />
     );
   }
@@ -67,7 +82,7 @@ export function UserAvatar({
     <span
       style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)) }}
       className="inline-flex items-center justify-center rounded-full bg-[#DCE8F7] text-[#111318] font-bold shrink-0 border border-[#C6D8F0]"
-      aria-hidden="true"
+      aria-label={`${name || "User"} initials`}
     >
       {initials || "F"}
     </span>
