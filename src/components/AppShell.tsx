@@ -249,8 +249,8 @@ export function AppShell({
           <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-3">
             {/* Left: Mobile Logo or Desktop Breadcrumb */}
             <div className="flex items-center gap-3 min-w-0">
-              <Link href="/dashboard" className="lg:hidden">
-                <FieldlyLogo size="sm" />
+              <Link href="/dashboard" className="lg:hidden inline-flex items-center" aria-label="Fieldly home">
+                <FieldlyLogo variant="mark" size="sm" />
               </Link>
               <div className="hidden lg:flex items-center gap-2 text-sm">
                 <span className="text-[var(--text-secondary)]">Workspace</span>

@@ -101,7 +101,7 @@ function LoginForm() {
     <div className="min-h-screen fieldly-marketing-bg flex flex-col">
       <header className="px-6 py-5 max-w-6xl mx-auto w-full flex items-center justify-between text-[#111318]">
         <Link href="/" className="inline-flex items-center gap-2">
-          <FieldlyLogo size="md" className="!text-[#111318]" />
+          <FieldlyLogo size="md" surface="light" />
         </Link>
         <Link
           href="/"

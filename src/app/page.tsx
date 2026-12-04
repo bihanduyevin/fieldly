@@ -59,7 +59,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-40 backdrop-blur-md bg-[#EEF3FA]/75 border-b border-white/50">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" aria-label="Fieldly home">
-            <FieldlyLogo size="md" className="!text-[#111318]" />
+            <FieldlyLogo size="md" surface="light" />
           </Link>
 
           <nav aria-label="Marketing navigation" className="hidden md:flex items-center gap-9 text-sm font-medium text-[#111318]/85">
@@ -198,7 +198,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Preview Sidebar */}
             <div className="hidden lg:flex lg:col-span-3 flex-col bg-[#F5F8FD] border-r border-[#E1E7EF] p-6">
-              <FieldlyLogo size="sm" />
+              <FieldlyLogo size="sm" surface="light" />
               <div className="mt-6 space-y-1.5 text-sm">
                 {[
                   { id: "overview", label: "Projects", icon: Folder },
@@ -514,7 +514,7 @@ export default function HomePage() {
       <footer className="border-t border-white/70 bg-white/70 backdrop-blur-md mt-8">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
           <div className="col-span-2">
-            <FieldlyLogo size="md" />
+            <FieldlyLogo size="md" surface="light" />
             <p className="mt-3 text-xs text-[#606A78] max-w-xs leading-relaxed">
               Modern GIS and field-survey platform for designing versioned surveys, collecting offline insights, and mapping spatial data.
             </p>

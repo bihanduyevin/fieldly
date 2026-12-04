@@ -36,7 +36,7 @@ function ForgotPasswordForm() {
     <div className="min-h-screen fieldly-marketing-bg flex flex-col">
       <header className="px-6 py-5 max-w-6xl mx-auto w-full flex items-center justify-between text-[#111318]">
         <Link href="/">
-          <FieldlyLogo size="md" className="!text-[#111318]" />
+          <FieldlyLogo size="md" surface="light" />
         </Link>
         <Link href="/login" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5565] hover:text-[#111318]">
           <ArrowLeft className="h-4 w-4" />

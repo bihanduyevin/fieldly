@@ -1,40 +1,60 @@
 import React from "react";
 
+interface FieldlyLogoProps {
+  size?: "sm" | "md" | "lg";
+  variant?: "full" | "mark";
+  surface?: "auto" | "light";
+  className?: string;
+}
+
+/**
+ * Official Fieldly brand mark.
+ * - `variant="full"`: Official checklist mark + "Fieldly" wordmark (exact colours, proportions, lettering).
+ * - `variant="mark"`: Square symbol-only checklist mark on a crisp light tile for compact mobile nav & badges.
+ * - `surface="auto"`: Blends seamlessly on light icy-blue surfaces and adds a clean white plate in `.dark` mode.
+ */
 export function FieldlyLogo({
   size = "md",
+  variant = "full",
+  surface = "auto",
   className = "",
-}: {
-  size?: "sm" | "md" | "lg";
-  className?: string;
-}) {
-  const iconDim = size === "lg" ? 28 : size === "sm" ? 20 : 24;
-  const textClass =
-    size === "lg"
-      ? "text-2xl font-bold tracking-tight"
-      : size === "sm"
-      ? "text-lg font-bold tracking-tight"
-      : "text-xl font-bold tracking-tight";
+}: FieldlyLogoProps) {
+  if (variant === "mark") {
+    const dimClass =
+      size === "lg" ? "h-12 w-12 rounded-2xl" : size === "sm" ? "h-9 w-9 rounded-xl" : "h-10 w-10 rounded-xl";
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-white border border-[#DCE6F3] shadow-2xs ${dimClass} ${className}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/media/fieldly-mark.png"
+          alt="Fieldly"
+          width={512}
+          height={512}
+          className="h-full w-full object-contain select-none"
+        />
+      </span>
+    );
+  }
+
+  const heightClass =
+    size === "lg" ? "h-10" : size === "sm" ? "h-6" : "h-7 sm:h-8";
 
   return (
-    <span className={`inline-flex items-center gap-2 text-[var(--text-primary)] ${className}`}>
-      <svg
-        width={iconDim}
-        height={iconDim}
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M14 3C9.02944 3 5 7.02944 5 12C5 17.65 12.1 24.15 13.38 25.25C13.74 25.56 14.26 25.56 14.62 25.25C15.9 24.15 23 17.65 23 12C23 7.02944 18.9706 3 14 3Z"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="14" cy="11.8" r="3.4" stroke="currentColor" strokeWidth="2.4" />
-      </svg>
-      <span className={textClass}>Fieldly</span>
+    <span
+      className={`fieldly-brand-plate ${
+        surface === "auto" ? "fieldly-brand-plate-auto" : ""
+      } ${className}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/media/fieldly-logo.png"
+        alt="Fieldly"
+        width={839}
+        height={226}
+        className={`${heightClass} w-auto object-contain fieldly-brand-img select-none`}
+      />
     </span>
   );
 }

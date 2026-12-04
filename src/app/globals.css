@@ -163,6 +163,28 @@ body {
   border-radius: 20px;
 }
 
+/* Official Fieldly brand logo presentation (seamless on light icy-blue, crisp white plate in dark mode) */
+.fieldly-brand-plate {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.fieldly-brand-img {
+  mix-blend-mode: multiply;
+}
+
+.dark .fieldly-brand-plate-auto {
+  background-color: #ffffff;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+}
+
+.dark .fieldly-brand-plate-auto .fieldly-brand-img {
+  mix-blend-mode: normal;
+}
+
 /* MapLibre clean override */
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;

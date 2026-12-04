@@ -8,7 +8,7 @@ export default function ResourcesPage() {
     <div className="min-h-screen fieldly-marketing-bg text-[#111318]">
       <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link href="/">
-          <FieldlyLogo size="md" />
+          <FieldlyLogo size="md" surface="light" />
         </Link>
         <Link
           href="/"

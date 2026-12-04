@@ -41,7 +41,7 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen fieldly-marketing-bg flex flex-col">
       <header className="px-6 py-5 max-w-6xl mx-auto w-full text-[#111318]">
         <Link href="/">
-          <FieldlyLogo size="md" className="!text-[#111318]" />
+          <FieldlyLogo size="md" surface="light" />
         </Link>
       </header>
       <main className="flex-1 flex items-center justify-center px-4">
