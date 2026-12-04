@@ -1,0 +1,41 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local deployment & Supabase CLI state
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Environment variables & credentials (keep only sanitized .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+*.secret
+.secrets/
+
+# Test output, logs & private exports
+coverage/
+test-results/
+playwright-report/
+*.log
+exports/
+*.csv
+*.geojson
+
+# Reference copies & temporary artifacts
+reference/
+tmp/
+.DS_Store
+Thumbs.db

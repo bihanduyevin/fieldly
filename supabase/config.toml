@@ -1,0 +1,24 @@
+project_id = "wtcqvrkmqjcayuhjzlxr"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "https://fieldly-gis-web.vercel.app"
+additional_redirect_urls = [
+  "https://fieldly-gis-web.vercel.app/auth/callback",
+  "https://fieldly-gis-web.vercel.app/reset-password",
+  "https://fieldly-gis-web.vercel.app/login",
+  "http://localhost:3000/auth/callback",
+  "http://localhost:3000/reset-password",
+  "http://localhost:3000/login"
+]
+enable_anonymous_sign_ins = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true

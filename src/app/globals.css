@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --bg-canvas: #eef3fa;
+  --bg-sidebar: #f5f8fd;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f7f9fc;
+  --bg-soft-blue: #dce8f7;
+  --bg-hero-from: #edf3fb;
+  --bg-hero-via: #d5e3f6;
+  --bg-hero-to: #9cb7dc;
+
+  --text-primary: #111318;
+  --text-secondary: #606a78;
+  --text-muted: #8a94a6;
+
+  --accent-blue: #3b7be5;
+  --accent-blue-soft: #789bc7;
+  --accent-pill: #111111;
+  --accent-pill-hover: #252830;
+
+  --border-subtle: #e1e7ef;
+  --border-strong: #cdd7e5;
+
+  --status-verified-bg: #e4f5eb;
+  --status-verified-text: #1c7c48;
+  --status-submitted-bg: #e3eeff;
+  --status-submitted-text: #2563c9;
+  --status-warning-bg: #fef3dc;
+  --status-warning-text: #9a5b08;
+  --status-danger-bg: #feeae9;
+  --status-danger-text: #b91c1c;
+
+  --shadow-card: 0 10px 30px -12px rgba(24, 48, 86, 0.08), 0 2px 6px -2px rgba(24, 48, 86, 0.04);
+  --shadow-float: 0 18px 42px -12px rgba(17, 19, 24, 0.28);
+}
+
+.dark {
+  --bg-canvas: #0f141d;
+  --bg-sidebar: #131a26;
+  --bg-surface: #182130;
+  --bg-surface-muted: #1e293b;
+  --bg-soft-blue: #22344f;
+  --bg-hero-from: #131c2b;
+  --bg-hero-via: #1a2a42;
+  --bg-hero-to: #274066;
+
+  --text-primary: #f1f5fb;
+  --text-secondary: #9aa7bc;
+  --text-muted: #707d94;
+
+  --accent-blue: #6098f8;
+  --accent-blue-soft: #789bc7;
+  --accent-pill: #f1f5fb;
+  --accent-pill-hover: #dbe6f5;
+
+  --border-subtle: #253247;
+  --border-strong: #334563;
+
+  --status-verified-bg: rgba(28, 124, 72, 0.2);
+  --status-verified-text: #6ee7a8;
+  --status-submitted-bg: rgba(59, 123, 229, 0.2);
+  --status-submitted-text: #93bbfd;
+  --status-warning-bg: rgba(217, 119, 6, 0.2);
+  --status-warning-text: #fcd34d;
+  --status-danger-bg: rgba(220, 38, 38, 0.2);
+  --status-danger-text: #fca5a5;
+
+  --shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 18px 42px -12px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Reusable Fieldly visual primitives */
+.fieldly-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.fieldly-hero-gradient {
+  background: linear-gradient(135deg, #f3f7fd 0%, #dce7f7 52%, #b5cbe9 100%);
+}
+
+.dark .fieldly-hero-gradient {
+  background: linear-gradient(135deg, #172233 0%, #1e314d 52%, #29436b 100%);
+}
+
+.fieldly-marketing-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 72% 24%, rgba(124, 159, 212, 0.42) 0%, rgba(238, 243, 250, 0) 68%),
+    radial-gradient(ellipse 75% 60% at 15% 10%, rgba(255, 255, 255, 0.9) 0%, rgba(238, 243, 250, 0) 65%),
+    linear-gradient(180deg, #eef3fa 0%, #d9e5f6 42%, #b8cde9 100%);
+}
+
+.fieldly-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--accent-pill);
+  color: var(--bg-surface);
+  font-weight: 600;
+  transition: transform 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.fieldly-pill-btn:hover:not(:disabled) {
+  background-color: var(--accent-pill-hover);
+}
+
+.fieldly-pill-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fieldly-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fieldly-glass-blend {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 96%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 54%, transparent 96%);
+}
+
+.dark .fieldly-glass-blend {
+  mix-blend-mode: normal;
+  border-radius: 20px;
+}
+
+/* MapLibre clean override */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(6px);
+  border-radius: 8px 0 0 0;
+}
