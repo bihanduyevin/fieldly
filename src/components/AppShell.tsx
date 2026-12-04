@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FieldlyLogo } from "./FieldlyLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { UserAvatar } from "./StatusBadge";
 import { useFieldly } from "@/context/FieldlyContext";
 
@@ -82,7 +83,7 @@ export function AppShell({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)]">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] dark:bg-transparent">
         <div className="fieldly-card p-8 flex flex-col items-center gap-4">
           <FieldlyLogo size="md" />
           <div className="h-1.5 w-40 overflow-hidden rounded-full bg-[var(--bg-soft-blue)]">
@@ -134,11 +135,11 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex">
+    <div className="min-h-screen bg-[var(--bg-canvas)] dark:bg-transparent text-[var(--text-primary)] flex">
       {/* Desktop Sidebar */}
       <aside
         aria-label="Primary Workspace Navigation"
-        className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)] px-4 py-6 sticky top-0 h-screen"
+        className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[var(--bg-sidebar)] backdrop-blur-md border-r border-[var(--border-subtle)] px-4 py-6 sticky top-0 h-screen"
       >
         <Link href="/dashboard" className="px-3 mb-7 inline-flex items-center">
           <FieldlyLogo size="md" />
@@ -245,7 +246,7 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]/70 px-4 lg:px-8 py-3.5">
+        <header className="sticky top-0 z-30 bg-[var(--bg-canvas)]/90 dark:bg-black/75 backdrop-blur-md border-b border-[var(--border-subtle)]/70 px-4 lg:px-8 py-3.5">
           <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-3">
             {/* Left: Mobile Logo or Desktop Breadcrumb */}
             <div className="flex items-center gap-3 min-w-0">
@@ -305,6 +306,9 @@ export function AppShell({
                   )}
                 </button>
               )}
+
+              {/* Theme Switcher */}
+              <ThemeToggle />
 
               {/* Notifications Popover */}
               <div className="relative">
@@ -401,7 +405,7 @@ export function AppShell({
           className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40"
         >
           <div
-            className="flex items-center gap-2 rounded-full bg-[#111318] px-3 py-2 shadow-2xl"
+            className="flex items-center gap-2 rounded-full bg-[#111318] dark:bg-[#0c1017] dark:border dark:border-[#2f3a4d] px-3 py-2 shadow-2xl"
             style={{ boxShadow: "var(--shadow-float)" }}
           >
             {MOBILE_NAV.map((item) => {

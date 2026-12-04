@@ -222,7 +222,8 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
   const [activities, setActivities] = useState<ActivityItem[]>([]);
   const [localDrafts, setLocalDrafts] = useState<LocalDraft[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [appearance, setAppearanceState] = useState<"light" | "dark" | "system">("light");
+  const [appearance, setAppearanceState] = useState<"light" | "dark" | "system">("system");
+  const hasExplicitThemeRef = useRef(false);
 
   const syncingRef = useRef(false);
 
@@ -250,29 +251,60 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  // Apply appearance theme
+  // Hydrate saved theme choice (defaults to device preference when no explicit choice is saved)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const saved = localStorage.getItem("fieldly_appearance") as "light" | "dark" | "system" | null;
-    if (saved) setAppearanceState(saved);
+    try {
+      const saved = localStorage.getItem("fieldly_appearance");
+      if (saved === "light" || saved === "dark" || saved === "system") {
+        hasExplicitThemeRef.current = true;
+        setAppearanceState(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
-    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-    const useDark = appearance === "dark" || (appearance === "system" && prefersDark);
-    root.classList.toggle("dark", useDark);
-    try {
-      localStorage.setItem("fieldly_appearance", appearance);
-    } catch {
-      // ignore
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+
+    const applyTheme = () => {
+      const useDark = appearance === "dark" || (appearance === "system" && Boolean(mq?.matches));
+      root.classList.toggle("dark", useDark);
+      root.style.colorScheme = useDark ? "dark" : "light";
+    };
+
+    applyTheme();
+
+    if (appearance === "system" && mq?.addEventListener) {
+      mq.addEventListener("change", applyTheme);
+      return () => mq.removeEventListener("change", applyTheme);
     }
   }, [appearance]);
 
-  const setAppearance = useCallback((a: "light" | "dark" | "system") => {
-    setAppearanceState(a);
-  }, []);
+  const setAppearance = useCallback(
+    (a: "light" | "dark" | "system") => {
+      hasExplicitThemeRef.current = true;
+      setAppearanceState(a);
+      try {
+        localStorage.setItem("fieldly_appearance", a);
+      } catch {
+        // ignore storage errors
+      }
+      if (mode === "supabase" && user) {
+        const supabase = getSupabaseBrowserClient();
+        if (supabase) {
+          void supabase
+            .from("profiles")
+            .update({ appearance: a, updated_at: new Date().toISOString() })
+            .eq("id", user.id);
+        }
+      }
+    },
+    [mode, user]
+  );
 
   // Online / offline listeners
   useEffect(() => {

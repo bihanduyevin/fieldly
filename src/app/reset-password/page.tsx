@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, KeyRound } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFieldly } from "@/context/FieldlyContext";
 
 export default function ResetPasswordPage() {
@@ -39,10 +40,11 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="min-h-screen fieldly-marketing-bg flex flex-col">
-      <header className="px-6 py-5 max-w-6xl mx-auto w-full text-[#111318]">
+      <header className="px-6 py-5 max-w-6xl mx-auto w-full flex items-center justify-between text-[var(--text-primary)]">
         <Link href="/">
-          <FieldlyLogo size="md" surface="light" />
+          <FieldlyLogo size="md" />
         </Link>
+        <ThemeToggle />
       </header>
       <main className="flex-1 flex items-center justify-center px-4">
         <div className="fieldly-card w-full max-w-md p-8">

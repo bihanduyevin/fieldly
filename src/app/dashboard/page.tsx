@@ -242,7 +242,7 @@ export default function DashboardPage() {
               {firstPublishedSurvey && (
                 <Link
                   href={`/collect/${firstPublishedSurvey.id}`}
-                  className="inline-flex items-center whitespace-nowrap rounded-full bg-white/85 dark:bg-black/30 border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-white transition"
+                  className="inline-flex items-center whitespace-nowrap rounded-full bg-white/85 dark:bg-white/10 border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-white dark:hover:bg-white/15 transition"
                 >
                   Start survey
                 </Link>

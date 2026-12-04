@@ -2,31 +2,35 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Download, Map, Shield, WifiOff } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function ResourcesPage() {
   return (
-    <div className="min-h-screen fieldly-marketing-bg text-[#111318]">
+    <div className="min-h-screen fieldly-marketing-bg text-[var(--text-primary)]">
       <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link href="/">
-          <FieldlyLogo size="md" surface="light" />
+          <FieldlyLogo size="md" />
         </Link>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#606A78] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to homepage
-        </Link>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to homepage
+          </Link>
+        </div>
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-10 space-y-8">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold shadow-xs">
-            <BookOpen className="h-3.5 w-3.5 text-[#3B7BE5]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-1 text-xs font-bold shadow-xs">
+            <BookOpen className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
             Fieldly Documentation & Guides
           </span>
           <h1 className="mt-4 text-4xl font-bold tracking-tight">Field Survey & GIS Resources</h1>
-          <p className="mt-2 text-base text-[#606A78] max-w-2xl">
+          <p className="mt-2 text-base text-[var(--text-secondary)] max-w-2xl">
             Everything your team needs to configure Supabase, run offline fieldwork, protect interview privacy, and open Fieldly GeoJSON exports in QGIS.
           </p>
         </div>
@@ -77,12 +81,12 @@ export default function ResourcesPage() {
             return (
               <section key={card.title} className="fieldly-card p-6 space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF3FA]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-soft-blue)]">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h2 className="text-lg font-bold">{card.title}</h2>
                 </div>
-                <ul className="space-y-2 text-sm text-[#606A78] list-disc pl-5">
+                <ul className="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
                   {card.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
@@ -95,12 +99,12 @@ export default function ResourcesPage() {
         <div className="fieldly-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold">Ready to start collecting?</h2>
-            <p className="text-sm text-[#606A78]">
+            <p className="text-sm text-[var(--text-secondary)]">
               Create an organizer account, join an existing study with a group code, or open the interactive workspace.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/join" className="rounded-full border border-[#CDD7E5] bg-white px-5 py-2.5 text-sm font-semibold">
+            <Link href="/join" className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]">
               Join with code
             </Link>
             <Link href="/register" className="fieldly-pill-btn px-6 py-2.5 text-sm">

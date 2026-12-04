@@ -15,7 +15,7 @@ export function DeveloperCredit({ variant = "auth", className = "" }: DeveloperC
       <div
         className={`flex items-center gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 ${className}`}
       >
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black p-1 ring-1 ring-black/15">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black p-1 ring-1 ring-black/15 dark:ring-white/20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/media/atom-interactives-logo.jpg"
@@ -39,12 +39,10 @@ export function DeveloperCredit({ variant = "auth", className = "" }: DeveloperC
 
   return (
     <div
-      className={`inline-flex items-center gap-2.5 ${
-        isFooter ? "text-xs text-[#606A78]" : "text-xs text-[#4B5565]"
-      } ${className}`}
+      className={`inline-flex items-center gap-2.5 text-xs text-[var(--text-secondary)] ${className}`}
     >
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-0.5 ring-1 ring-black/15 ${
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-0.5 ring-1 ring-black/15 dark:ring-white/20 ${
           isFooter ? "h-6 w-6" : "h-6 w-6"
         }`}
       >

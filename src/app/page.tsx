@@ -22,6 +22,7 @@ import {
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { StatusBadge, UserAvatar } from "@/components/StatusBadge";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFieldly } from "@/context/FieldlyContext";
 
 const PREVIEW_POINTS = [
@@ -54,30 +55,31 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen fieldly-marketing-bg text-[#111318]">
+    <div className="min-h-screen fieldly-marketing-bg text-[var(--text-primary)]">
       {/* Top Marketing Navbar (matches homepage mockup) */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#EEF3FA]/75 border-b border-white/50">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#EEF3FA]/75 dark:bg-black/75 border-b border-white/50 dark:border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" aria-label="Fieldly home">
-            <FieldlyLogo size="md" surface="light" />
+            <FieldlyLogo size="md" />
           </Link>
 
-          <nav aria-label="Marketing navigation" className="hidden md:flex items-center gap-9 text-sm font-medium text-[#111318]/85">
-            <a href="#product-preview" className="hover:text-[#111318] transition">
+          <nav aria-label="Marketing navigation" className="hidden md:flex items-center gap-9 text-sm font-medium text-[var(--text-primary)]/85">
+            <a href="#product-preview" className="hover:text-[var(--text-primary)] transition">
               Projects
             </a>
-            <a href="#features" className="hover:text-[#111318] transition">
+            <a href="#features" className="hover:text-[var(--text-primary)] transition">
               Surveys
             </a>
-            <a href="#field-video" className="hover:text-[#111318] transition">
+            <a href="#field-video" className="hover:text-[var(--text-primary)] transition">
               Maps
             </a>
-            <Link href="/resources" className="hover:text-[#111318] transition">
+            <Link href="/resources" className="hover:text-[var(--text-primary)] transition">
               Resources
             </Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             {user ? (
               <Link href="/dashboard" className="fieldly-pill-btn px-5 py-2.5 text-sm">
                 Open workspace
@@ -86,7 +88,7 @@ export default function HomePage() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-full bg-white/95 border border-[#E1E7EF] px-5 py-2.5 text-sm font-semibold text-[#111318] shadow-xs hover:bg-white transition"
+                  className="rounded-full bg-[var(--bg-surface)]/95 border border-[var(--border-subtle)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-xs hover:bg-[var(--bg-surface)] transition"
                 >
                   Log in
                 </Link>
@@ -103,12 +105,12 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6">
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.04] text-[#111318]">
+            <h1 className="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.04] text-[var(--text-primary)]">
               Better data.
               <br />
               Out in the field.
             </h1>
-            <p className="text-lg sm:text-xl text-[#4B5565] max-w-lg leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#4B5565] dark:text-[var(--text-secondary)] max-w-lg leading-relaxed">
               Plan surveys, collect insights, and map what matters. Built for GIS researchers, urban planners, and offline field teams.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -120,22 +122,22 @@ export default function HomePage() {
               </Link>
               <a
                 href="#product-preview"
-                className="px-4 py-3 text-base font-semibold text-[#111318] hover:opacity-70 transition"
+                className="px-4 py-3 text-base font-semibold text-[var(--text-primary)] hover:opacity-70 transition"
               >
                 Explore Fieldly
               </a>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-semibold text-[#4B5565]">
-              <Link href="/join" className="underline underline-offset-4 hover:text-[#111318]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-semibold text-[#4B5565] dark:text-[var(--text-secondary)]">
+              <Link href="/join" className="underline underline-offset-4 hover:text-[var(--text-primary)]">
                 Have a group code? Join as collector
               </Link>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <button
                 type="button"
                 onClick={handleLaunchDemo}
-                className="inline-flex items-center gap-1.5 text-[#111318] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:underline underline-offset-4"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#3B7BE5]" />
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-blue)]" />
                 Try interactive demo workspace
               </button>
             </div>
@@ -177,14 +179,14 @@ export default function HomePage() {
             return (
               <div
                 key={feat.title}
-                className="rounded-[26px] bg-white/95 border border-white/80 p-6 sm:p-7 shadow-[0_14px_34px_-14px_rgba(24,48,86,0.16)] flex items-start gap-4"
+                className="rounded-[26px] bg-white/95 dark:bg-[var(--bg-surface)] border border-white/80 dark:border-[var(--border-subtle)] p-6 sm:p-7 shadow-[0_14px_34px_-14px_rgba(24,48,86,0.16)] dark:shadow-[var(--shadow-card)] flex items-start gap-4"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EEF3FA] text-[#111318]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EEF3FA] dark:bg-[var(--bg-soft-blue)] text-[var(--text-primary)]">
                   <Icon className="h-6 w-6" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <h2 className="text-lg font-bold text-[#111318]">{feat.title}</h2>
-                  <p className="mt-1 text-sm text-[#606A78] leading-relaxed">{feat.desc}</p>
+                  <h2 className="text-lg font-bold text-[var(--text-primary)]">{feat.title}</h2>
+                  <p className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed">{feat.desc}</p>
                 </div>
               </div>
             );
@@ -194,11 +196,11 @@ export default function HomePage() {
 
       {/* Interactive Product Preview Window (matches lower portion of homepage mockup) */}
       <section id="product-preview" className="max-w-7xl mx-auto px-5 sm:px-8 py-10">
-        <div className="rounded-[32px] bg-white/95 border border-white shadow-[0_24px_60px_-20px_rgba(24,48,86,0.22)] overflow-hidden">
+        <div className="rounded-[32px] bg-white/95 dark:bg-[var(--bg-surface)] border border-white dark:border-[var(--border-subtle)] shadow-[0_24px_60px_-20px_rgba(24,48,86,0.22)] dark:shadow-[var(--shadow-card)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Preview Sidebar */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col bg-[#F5F8FD] border-r border-[#E1E7EF] p-6">
-              <FieldlyLogo size="sm" surface="light" />
+            <div className="hidden lg:flex lg:col-span-3 flex-col bg-[#F5F8FD] dark:bg-[#080a0e] border-r border-[var(--border-subtle)] p-6">
+              <FieldlyLogo size="sm" />
               <div className="mt-6 space-y-1.5 text-sm">
                 {[
                   { id: "overview", label: "Projects", icon: Folder },
@@ -215,8 +217,8 @@ export default function HomePage() {
                       onClick={() => setPreviewTab(nav.id as typeof previewTab)}
                       className={`w-full flex items-center gap-3 rounded-2xl px-4 py-2.5 text-left font-medium transition ${
                         active
-                          ? "bg-[#DCE8F7] text-[#111318] font-semibold"
-                          : "text-[#606A78] hover:bg-white"
+                          ? "bg-[var(--bg-soft-blue)] text-[var(--text-primary)] font-semibold"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -231,7 +233,7 @@ export default function HomePage() {
             <div className="lg:col-span-9 p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#111318]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                     Urban Green Spaces Study
                   </h2>
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -242,8 +244,8 @@ export default function HomePage() {
                         onClick={() => setPreviewTab(t)}
                         className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize transition ${
                           previewTab === t
-                            ? "bg-[#DCE8F7] text-[#111318]"
-                            : "text-[#606A78] hover:bg-[#F5F8FD]"
+                            ? "bg-[var(--bg-soft-blue)] text-[var(--text-primary)]"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
                         }`}
                       >
                         {t}
@@ -261,7 +263,7 @@ export default function HomePage() {
                     type="button"
                     onClick={handleLaunchDemo}
                     aria-label="Open live interactive workspace"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E1E7EF] text-[#111318] hover:bg-[#F5F8FD]"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -278,7 +280,7 @@ export default function HomePage() {
               {/* Preview Body */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-5">
                 {/* Styled Icy-Blue Vector Map Canvas */}
-                <div className="md:col-span-7 relative rounded-2xl border border-[#E1E7EF] bg-[#E8F0FA] min-h-[260px] overflow-hidden">
+                <div className="md:col-span-7 relative rounded-2xl border border-[var(--border-subtle)] bg-[#E8F0FA] min-h-[260px] overflow-hidden">
                   <svg
                     viewBox="0 0 600 340"
                     className="w-full h-full object-cover"
@@ -325,49 +327,49 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={handleLaunchDemo}
-                    className="w-full text-left rounded-2xl border border-[#E1E7EF] bg-[#FAFBFD] p-4 flex items-center justify-between gap-3 hover:border-[#789BC7] transition"
+                    className="w-full text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 flex items-center justify-between gap-3 hover:border-[var(--accent-blue-soft)] transition"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#E1E7EF]">
-                        <ClipboardList className="h-5 w-5 text-[#111318]" />
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                        <ClipboardList className="h-5 w-5 text-[var(--text-primary)]" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#111318]">Field Survey</p>
-                        <p className="text-xs text-[#606A78]">Parks and public spaces</p>
+                        <p className="text-sm font-bold text-[var(--text-primary)]">Field Survey</p>
+                        <p className="text-xs text-[var(--text-secondary)]">Parks and public spaces</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <StatusBadge status="published" label="Active" />
-                      <ChevronRight className="h-4 w-4 text-[#8A94A6]" />
+                      <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
                     </div>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleLaunchDemo}
-                    className="w-full text-left rounded-2xl border border-[#E1E7EF] bg-[#FAFBFD] p-4 flex items-center justify-between gap-3 hover:border-[#789BC7] transition"
+                    className="w-full text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 flex items-center justify-between gap-3 hover:border-[var(--accent-blue-soft)] transition"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#E1E7EF]">
-                        <MapIcon className="h-5 w-5 text-[#111318]" />
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                        <MapIcon className="h-5 w-5 text-[var(--text-primary)]" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#111318]">Survey Responses</p>
-                        <p className="text-xs text-[#606A78]">Sample dataset · CSV & GeoJSON</p>
+                        <p className="text-sm font-bold text-[var(--text-primary)]">Survey Responses</p>
+                        <p className="text-xs text-[var(--text-secondary)]">Sample dataset · CSV & GeoJSON</p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#8A94A6]" />
+                    <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
                   </button>
 
-                  <div className="rounded-2xl bg-[#EEF3FA] p-4 text-xs text-[#4B5565] space-y-2">
-                    <p className="font-bold text-[#111318]">Built for real fieldwork</p>
+                  <div className="rounded-2xl bg-[var(--bg-soft-blue)] p-4 text-xs text-[var(--text-secondary)] space-y-2">
+                    <p className="font-bold text-[var(--text-primary)]">Built for real fieldwork</p>
                     <p>
                       Includes immutable survey versions, offline IndexedDB queue, traffic count sessions, consent-gated interviews, and live team maps.
                     </p>
                     <button
                       type="button"
                       onClick={handleLaunchDemo}
-                      className="text-[#111318] font-bold underline underline-offset-4"
+                      className="text-[var(--text-primary)] font-bold underline underline-offset-4"
                     >
                       Launch interactive workspace →
                     </button>
@@ -381,7 +383,7 @@ export default function HomePage() {
 
       {/* Supplied Portrait Field Video Showcase Section */}
       <section id="field-video" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 py-14">
-        <div className="rounded-[32px] bg-white/90 border border-white shadow-[0_18px_46px_-18px_rgba(24,48,86,0.18)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+        <div className="rounded-[32px] bg-white/90 dark:bg-[var(--bg-surface)] border border-white dark:border-[var(--border-subtle)] shadow-[0_18px_46px_-18px_rgba(24,48,86,0.18)] dark:shadow-[var(--shadow-card)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
           {/* Portrait 9:16 Video Frame — preserves exact 1080x1920 subject & aspect ratio */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-[270px] sm:w-[300px] aspect-[9/16] rounded-[36px] overflow-hidden border-[6px] border-[#111318] bg-[#DCE8F7] shadow-2xl">
@@ -450,13 +452,13 @@ export default function HomePage() {
           {/* Field Capabilities List */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="inline-flex rounded-full bg-[#DCE8F7] px-3.5 py-1 text-xs font-bold text-[#111318]">
+              <span className="inline-flex rounded-full bg-[var(--bg-soft-blue)] px-3.5 py-1 text-xs font-bold text-[var(--text-primary)]">
                 Complete GIS Field Platform
               </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-[#111318]">
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
                 Engineered for real-world field teams.
               </h2>
-              <p className="mt-2 text-base text-[#606A78]">
+              <p className="mt-2 text-base text-[var(--text-secondary)]">
                 Every capability from classroom urban audits to multi-team arterial traffic counts—unified in one calm, dependable workspace.
               </p>
             </div>
@@ -486,10 +488,10 @@ export default function HomePage() {
               ].map((cap) => {
                 const Icon = cap.icon;
                 return (
-                  <div key={cap.title} className="rounded-2xl bg-[#F5F8FD] border border-[#E1E7EF] p-4">
-                    <Icon className="h-5 w-5 text-[#111318]" />
-                    <h3 className="mt-2.5 text-sm font-bold text-[#111318]">{cap.title}</h3>
-                    <p className="mt-1 text-xs text-[#606A78] leading-relaxed">{cap.desc}</p>
+                  <div key={cap.title} className="rounded-2xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] p-4">
+                    <Icon className="h-5 w-5 text-[var(--text-primary)]" />
+                    <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">{cap.title}</h3>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{cap.desc}</p>
                   </div>
                 );
               })}
@@ -501,7 +503,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/resources"
-                className="rounded-full border border-[#CDD7E5] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] hover:bg-[#F5F8FD] transition"
+                className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] transition"
               >
                 Read field guide
               </Link>
@@ -511,44 +513,44 @@ export default function HomePage() {
       </section>
 
       {/* Footer with Working Destinations */}
-      <footer className="border-t border-white/70 bg-white/70 backdrop-blur-md mt-8">
+      <footer className="border-t border-white/70 dark:border-[var(--border-subtle)] bg-white/70 dark:bg-[#080a0e]/90 backdrop-blur-md mt-8">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
           <div className="col-span-2">
-            <FieldlyLogo size="md" surface="light" />
-            <p className="mt-3 text-xs text-[#606A78] max-w-xs leading-relaxed">
+            <FieldlyLogo size="md" />
+            <p className="mt-3 text-xs text-[var(--text-secondary)] max-w-xs leading-relaxed">
               Modern GIS and field-survey platform for designing versioned surveys, collecting offline insights, and mapping spatial data.
             </p>
           </div>
           <div>
-            <p className="font-bold text-[#111318] mb-3">Workspace</p>
-            <ul className="space-y-2 text-xs text-[#606A78]">
-              <li><Link href="/dashboard" className="hover:text-[#111318]">Overview</Link></li>
-              <li><Link href="/projects" className="hover:text-[#111318]">Projects</Link></li>
-              <li><Link href="/surveys" className="hover:text-[#111318]">Surveys</Link></li>
-              <li><Link href="/map" className="hover:text-[#111318]">GIS Map</Link></li>
+            <p className="font-bold text-[var(--text-primary)] mb-3">Workspace</p>
+            <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+              <li><Link href="/dashboard" className="hover:text-[var(--text-primary)]">Overview</Link></li>
+              <li><Link href="/projects" className="hover:text-[var(--text-primary)]">Projects</Link></li>
+              <li><Link href="/surveys" className="hover:text-[var(--text-primary)]">Surveys</Link></li>
+              <li><Link href="/map" className="hover:text-[var(--text-primary)]">GIS Map</Link></li>
             </ul>
           </div>
           <div>
-            <p className="font-bold text-[#111318] mb-3">Field Tools</p>
-            <ul className="space-y-2 text-xs text-[#606A78]">
-              <li><Link href="/join" className="hover:text-[#111318]">Join with code</Link></li>
-              <li><Link href="/interviews" className="hover:text-[#111318]">Interviews</Link></li>
-              <li><Link href="/traffic-sessions" className="hover:text-[#111318]">Traffic sessions</Link></li>
-              <li><Link href="/offline" className="hover:text-[#111318]">Offline queue</Link></li>
+            <p className="font-bold text-[var(--text-primary)] mb-3">Field Tools</p>
+            <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+              <li><Link href="/join" className="hover:text-[var(--text-primary)]">Join with code</Link></li>
+              <li><Link href="/interviews" className="hover:text-[var(--text-primary)]">Interviews</Link></li>
+              <li><Link href="/traffic-sessions" className="hover:text-[var(--text-primary)]">Traffic sessions</Link></li>
+              <li><Link href="/offline" className="hover:text-[var(--text-primary)]">Offline queue</Link></li>
             </ul>
           </div>
           <div>
-            <p className="font-bold text-[#111318] mb-3">Resources</p>
-            <ul className="space-y-2 text-xs text-[#606A78]">
-              <li><Link href="/resources" className="hover:text-[#111318]">Field Guide & GIS Docs</Link></li>
-              <li><Link href="/login" className="hover:text-[#111318]">Log in</Link></li>
-              <li><Link href="/register" className="hover:text-[#111318]">Get started</Link></li>
-              <li><Link href="/forgot-password" className="hover:text-[#111318]">Password recovery</Link></li>
+            <p className="font-bold text-[var(--text-primary)] mb-3">Resources</p>
+            <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+              <li><Link href="/resources" className="hover:text-[var(--text-primary)]">Field Guide & GIS Docs</Link></li>
+              <li><Link href="/login" className="hover:text-[var(--text-primary)]">Log in</Link></li>
+              <li><Link href="/register" className="hover:text-[var(--text-primary)]">Get started</Link></li>
+              <li><Link href="/forgot-password" className="hover:text-[var(--text-primary)]">Password recovery</Link></li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-[#E1E7EF] px-5 sm:px-8 py-5">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#606A78]">
+        <div className="border-t border-[var(--border-subtle)] px-5 sm:px-8 py-5">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
             <p className="text-center sm:text-left">
               © {new Date().getFullYear()} Fieldly GIS &amp; Field Surveys. Map data © OpenStreetMap contributors &amp; Esri.
             </p>

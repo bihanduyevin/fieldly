@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-canvas: #eef3fa;
@@ -37,38 +38,38 @@
 }
 
 .dark {
-  --bg-canvas: #0f141d;
-  --bg-sidebar: #131a26;
-  --bg-surface: #182130;
-  --bg-surface-muted: #1e293b;
-  --bg-soft-blue: #22344f;
-  --bg-hero-from: #131c2b;
-  --bg-hero-via: #1a2a42;
-  --bg-hero-to: #274066;
+  --bg-canvas: #000000;
+  --bg-sidebar: rgba(8, 10, 14, 0.92);
+  --bg-surface: #0b0e13;
+  --bg-surface-muted: #121720;
+  --bg-soft-blue: #111c2c;
+  --bg-hero-from: #0a0e14;
+  --bg-hero-via: #0e1623;
+  --bg-hero-to: #15243b;
 
-  --text-primary: #f1f5fb;
-  --text-secondary: #9aa7bc;
-  --text-muted: #707d94;
+  --text-primary: #f5f7fb;
+  --text-secondary: #a1aebe;
+  --text-muted: #707e92;
 
-  --accent-blue: #6098f8;
-  --accent-blue-soft: #789bc7;
-  --accent-pill: #f1f5fb;
-  --accent-pill-hover: #dbe6f5;
+  --accent-blue: #7ab3ff;
+  --accent-blue-soft: #88b5eb;
+  --accent-pill: #f5f7fb;
+  --accent-pill-hover: #dce6f5;
 
-  --border-subtle: #253247;
-  --border-strong: #334563;
+  --border-subtle: #1f2633;
+  --border-strong: #2f3a4d;
 
-  --status-verified-bg: rgba(28, 124, 72, 0.2);
-  --status-verified-text: #6ee7a8;
-  --status-submitted-bg: rgba(59, 123, 229, 0.2);
-  --status-submitted-text: #93bbfd;
-  --status-warning-bg: rgba(217, 119, 6, 0.2);
+  --status-verified-bg: rgba(22, 163, 74, 0.18);
+  --status-verified-text: #86efac;
+  --status-submitted-bg: rgba(59, 130, 246, 0.2);
+  --status-submitted-text: #93c5fd;
+  --status-warning-bg: rgba(245, 158, 11, 0.18);
   --status-warning-text: #fcd34d;
-  --status-danger-bg: rgba(220, 38, 38, 0.2);
+  --status-danger-bg: rgba(239, 68, 68, 0.18);
   --status-danger-text: #fca5a5;
 
-  --shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.4);
-  --shadow-float: 0 18px 42px -12px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-float: 0 20px 44px -10px rgba(0, 0, 0, 0.92);
 }
 
 * {
@@ -102,6 +103,37 @@ body {
   outline-offset: 2px;
 }
 
+/* Deep-black static starfield backdrop (active only in dark mode, non-interactive, zero animation) */
+.fieldly-starfield {
+  display: none;
+}
+
+.dark .fieldly-starfield {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #000000;
+  background-image:
+    radial-gradient(1.1px 1.1px at 24px 48px, rgba(255, 255, 255, 0.52) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 142px 96px, rgba(255, 255, 255, 0.36) 50%, transparent 100%),
+    radial-gradient(1px 1px at 258px 214px, rgba(255, 255, 255, 0.44) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 88px 268px, rgba(255, 255, 255, 0.28) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 76px 132px, rgba(168, 208, 255, 0.50) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 312px 64px, rgba(147, 197, 253, 0.40) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 210px 344px, rgba(191, 219, 254, 0.36) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 396px 286px, rgba(168, 208, 255, 0.30) 50%, transparent 100%),
+    radial-gradient(1px 1px at 180px 44px, rgba(255, 255, 255, 0.28) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 492px 176px, rgba(186, 220, 255, 0.44) 50%, transparent 100%),
+    radial-gradient(1px 1px at 94px 482px, rgba(255, 255, 255, 0.24) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 364px 518px, rgba(168, 208, 255, 0.34) 50%, transparent 100%);
+  background-size:
+    317px 317px, 317px 317px, 317px 317px, 317px 317px,
+    439px 439px, 439px 439px, 439px 439px, 439px 439px,
+    577px 577px, 577px 577px, 577px 577px, 577px 577px;
+}
+
 /* Reusable Fieldly visual primitives */
 .fieldly-card {
   background: var(--bg-surface);
@@ -115,7 +147,7 @@ body {
 }
 
 .dark .fieldly-hero-gradient {
-  background: linear-gradient(135deg, #172233 0%, #1e314d 52%, #29436b 100%);
+  background: linear-gradient(135deg, #0b0f16 0%, #101927 56%, #16253c 100%);
 }
 
 .fieldly-marketing-bg {
@@ -123,6 +155,12 @@ body {
     radial-gradient(ellipse 80% 55% at 72% 24%, rgba(124, 159, 212, 0.42) 0%, rgba(238, 243, 250, 0) 68%),
     radial-gradient(ellipse 75% 60% at 15% 10%, rgba(255, 255, 255, 0.9) 0%, rgba(238, 243, 250, 0) 65%),
     linear-gradient(180deg, #eef3fa 0%, #d9e5f6 42%, #b8cde9 100%);
+}
+
+.dark .fieldly-marketing-bg {
+  background:
+    radial-gradient(ellipse 65% 42% at 75% 18%, rgba(59, 123, 229, 0.12) 0%, rgba(0, 0, 0, 0) 65%),
+    transparent;
 }
 
 .fieldly-pill-btn {
@@ -160,35 +198,56 @@ body {
 
 .dark .fieldly-glass-blend {
   mix-blend-mode: normal;
-  border-radius: 20px;
+  border-radius: 22px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  border: 1px solid #1f2633;
+  filter: brightness(0.92) contrast(1.04);
 }
 
-/* Official Fieldly brand logo presentation (seamless on light icy-blue, crisp white plate in dark mode) */
-.fieldly-brand-plate {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
+/* Transparent, theme-aware Fieldly logo switching (zero flash, zero layout shift) */
+.fieldly-logo-dark {
+  display: none;
 }
 
-.fieldly-brand-img {
-  mix-blend-mode: multiply;
+.dark .fieldly-logo-light {
+  display: none;
 }
 
-.dark .fieldly-brand-plate-auto {
-  background-color: #ffffff;
-  padding: 0.25rem 0.625rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
-}
-
-.dark .fieldly-brand-plate-auto .fieldly-brand-img {
-  mix-blend-mode: normal;
+.dark .fieldly-logo-dark {
+  display: block;
 }
 
 /* MapLibre clean override */
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
-  background: rgba(255, 255, 255, 0.8) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #334155 !important;
   backdrop-filter: blur(6px);
   border-radius: 8px 0 0 0;
+}
+
+.dark .maplibregl-ctrl-attrib {
+  background: rgba(11, 14, 19, 0.88) !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .maplibregl-ctrl-attrib a {
+  color: #93c5fd !important;
+}
+
+.dark .maplibregl-popup-content {
+  background: #0b0e13 !important;
+  color: #f5f7fb !important;
+  border: 1px solid #2f3a4d !important;
+  border-radius: 14px !important;
+}
+
+.dark .maplibregl-popup-close-button {
+  color: #a1aebe !important;
+}
+
+.dark .maplibregl-popup-tip {
+  border-top-color: #0b0e13 !important;
+  border-bottom-color: #0b0e13 !important;
 }

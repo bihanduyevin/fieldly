@@ -19,8 +19,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#EEF3FA",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EEF3FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('fieldly_appearance');var m=(s==='light'||s==='dark'||s==='system')?s:'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -28,9 +33,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
-      <body className="min-h-screen antialiased selection:bg-[#DCE8F7] selection:text-[#111318]">
-        <FieldlyProvider>{children}</FieldlyProvider>
+    <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen antialiased selection:bg-[#DCE8F7] selection:text-[#111318] dark:selection:bg-[#1e3a5f] dark:selection:text-[#f5f7fb]">
+        <div className="fieldly-starfield" aria-hidden="true" />
+        <div className="relative z-10 min-h-screen">
+          <FieldlyProvider>{children}</FieldlyProvider>
+        </div>
       </body>
     </html>
   );

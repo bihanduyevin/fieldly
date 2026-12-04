@@ -191,10 +191,10 @@ export function SurveyMap({
 
         const popupHtml = `
           <div style="font-family: inherit; min-width: 150px; padding: 2px 2px;">
-            <div style="font-weight: 700; font-size: 13px; color: #111318;">${pt.title.replace(/</g, "&lt;")}</div>
-            ${pt.subtitle ? `<div style="font-size: 11px; color: #606A78; margin-top: 2px;">${pt.subtitle.replace(/</g, "&lt;")}</div>` : ""}
-            <div style="font-size: 11px; color: #8A94A6; margin-top: 4px;">${pt.lat.toFixed(5)}, ${pt.lon.toFixed(5)}</div>
-            ${pt.href ? `<a href="${pt.href}" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:#2563C9;text-decoration:underline;">View details →</a>` : ""}
+            <div style="font-weight: 700; font-size: 13px; color: var(--text-primary);">${pt.title.replace(/</g, "&lt;")}</div>
+            ${pt.subtitle ? `<div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">${pt.subtitle.replace(/</g, "&lt;")}</div>` : ""}
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">${pt.lat.toFixed(5)}, ${pt.lon.toFixed(5)}</div>
+            ${pt.href ? `<a href="${pt.href}" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:var(--accent-blue);text-decoration:underline;">View details →</a>` : ""}
           </div>
         `;
 
@@ -308,7 +308,7 @@ export function SurveyMap({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#E3ECF8] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#E3ECF8] dark:bg-[#0b0e13] ${className}`}
       style={{ height }}
     >
       {mapError ? (
@@ -327,8 +327,8 @@ export function SurveyMap({
       {(showBasemapSwitcher || showLocate) && (
         <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
           {showBasemapSwitcher && (
-            <div className="inline-flex items-center rounded-full bg-white border border-[#E1E7EF] p-1 shadow-md">
-              <Layers className="h-3.5 w-3.5 mx-2 text-[#606A78]" />
+            <div className="inline-flex items-center rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 shadow-md">
+              <Layers className="h-3.5 w-3.5 mx-2 text-[var(--text-secondary)]" />
               {(["light", "osm", "satellite"] as BasemapId[]).map((id) => (
                 <button
                   key={id}
@@ -336,8 +336,8 @@ export function SurveyMap({
                   onClick={() => setBasemap(id)}
                   className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                     basemap === id
-                      ? "bg-[#111318] text-white"
-                      : "text-[#4B5565] hover:text-[#111318]"
+                      ? "bg-[var(--accent-pill)] text-[var(--bg-surface)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {id === "light" ? "Light" : id === "osm" ? "Streets" : "Satellite"}
@@ -351,7 +351,7 @@ export function SurveyMap({
               type="button"
               onClick={handleLocate}
               disabled={locating}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E1E7EF] px-3.5 py-1.5 text-xs font-semibold text-[#111318] shadow-md hover:bg-[#EEF3FA] transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-md hover:bg-[var(--bg-surface-muted)] transition"
             >
               <Compass className={`h-3.5 w-3.5 ${locating ? "animate-spin" : ""}`} />
               {locating ? "Locating…" : "My location"}
@@ -361,32 +361,32 @@ export function SurveyMap({
       )}
 
       {locateMsg && (
-        <div className="absolute top-14 left-3 z-10 max-w-xs rounded-2xl bg-white border border-[#E1E7EF] px-3 py-2 text-xs font-medium text-[#111318] shadow-md">
+        <div className="absolute top-14 left-3 z-10 max-w-xs rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-md">
           {locateMsg}
         </div>
       )}
 
       {/* Floating Legend Pill (Bottom Left — matches desktop dashboard mockup) */}
       {showLegend && (
-        <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-4 rounded-full bg-white border border-[#E1E7EF] px-4 py-2 text-xs font-semibold text-[#111318] shadow-md">
+        <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-4 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-md">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#3B7BE5]" />
             Collected ({collected})
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#111318]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--text-primary)]" />
             Pending ({pending})
           </span>
         </div>
       )}
 
       {/* Floating +/- Zoom Controls (Bottom Right, clear of MapLibre attribution) */}
-      <div className="absolute bottom-11 right-3 z-10 flex flex-col overflow-hidden rounded-2xl bg-white border border-[#E1E7EF] shadow-md">
+      <div className="absolute bottom-11 right-3 z-10 flex flex-col overflow-hidden rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-md">
         <button
           type="button"
           aria-label="Zoom in"
           onClick={() => mapRef.current?.zoomIn()}
-          className="flex h-8 w-8 items-center justify-center text-[#111318] hover:bg-[#EEF3FA] border-b border-[#E1E7EF]"
+          className="flex h-8 w-8 items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] border-b border-[var(--border-subtle)]"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -394,7 +394,7 @@ export function SurveyMap({
           type="button"
           aria-label="Zoom out"
           onClick={() => mapRef.current?.zoomOut()}
-          className="flex h-8 w-8 items-center justify-center text-[#111318] hover:bg-[#EEF3FA]"
+          className="flex h-8 w-8 items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
         >
           <Minus className="h-4 w-4" />
         </button>
