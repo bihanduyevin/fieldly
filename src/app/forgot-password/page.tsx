@@ -34,7 +34,7 @@ function ForgotPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen fieldly-marketing-bg flex flex-col">
+    <div className="relative z-10 min-h-screen fieldly-marketing-bg flex flex-col">
       <header className="px-6 py-5 max-w-6xl mx-auto w-full flex items-center justify-between text-[var(--text-primary)]">
         <Link href="/">
           <FieldlyLogo size="md" />

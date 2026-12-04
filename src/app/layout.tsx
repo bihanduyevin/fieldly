@@ -39,9 +39,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased selection:bg-[#DCE8F7] selection:text-[#111318] dark:selection:bg-[#1e3a5f] dark:selection:text-[#f5f7fb]">
         <div className="fieldly-starfield" aria-hidden="true" />
-        <div className="relative z-10 min-h-screen">
-          <FieldlyProvider>{children}</FieldlyProvider>
-        </div>
+        <FieldlyProvider>{children}</FieldlyProvider>
       </body>
     </html>
   );

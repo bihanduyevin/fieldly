@@ -83,7 +83,7 @@ export function AppShell({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] dark:bg-transparent">
+      <div className="relative z-10 min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] dark:bg-transparent">
         <div className="fieldly-card p-8 flex flex-col items-center gap-4">
           <FieldlyLogo size="md" />
           <div className="h-1.5 w-40 overflow-hidden rounded-full bg-[var(--bg-soft-blue)]">
@@ -97,7 +97,7 @@ export function AppShell({
 
   if (!user) {
     return (
-      <div className="min-h-screen fieldly-marketing-bg flex flex-col items-center justify-center p-6">
+      <div className="relative z-10 min-h-screen fieldly-marketing-bg flex flex-col items-center justify-center p-6">
         <div className="fieldly-card max-w-md w-full p-8 text-center">
           <div className="flex justify-center">
             <FieldlyLogo size="lg" />
@@ -135,7 +135,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] dark:bg-transparent text-[var(--text-primary)] flex">
+    <div className="relative z-10 min-h-screen bg-[var(--bg-canvas)] dark:bg-transparent text-[var(--text-primary)] flex">
       {/* Desktop Sidebar */}
       <aside
         aria-label="Primary Workspace Navigation"

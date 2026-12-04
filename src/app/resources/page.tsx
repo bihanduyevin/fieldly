@@ -6,7 +6,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function ResourcesPage() {
   return (
-    <div className="min-h-screen fieldly-marketing-bg text-[var(--text-primary)]">
+    <div className="relative z-10 min-h-screen fieldly-marketing-bg text-[var(--text-primary)]">
       <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link href="/">
           <FieldlyLogo size="md" />

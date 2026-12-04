@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
+import { HomepageBackground } from "@/components/HomepageBackground";
 import { StatusBadge, UserAvatar } from "@/components/StatusBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFieldly } from "@/context/FieldlyContext";
@@ -55,9 +56,11 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen fieldly-marketing-bg text-[var(--text-primary)]">
-      {/* Top Marketing Navbar (matches homepage mockup) */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#EEF3FA]/75 dark:bg-black/75 border-b border-white/50 dark:border-[var(--border-subtle)]">
+    <>
+      <HomepageBackground />
+      <div className="relative z-10 min-h-screen overflow-x-clip text-[var(--text-primary)]">
+        {/* Top Marketing Navbar (matches homepage mockup) */}
+        <header className="sticky top-0 z-40 backdrop-blur-md bg-[#EEF3FA]/70 dark:bg-black/65 border-b border-white/55 dark:border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" aria-label="Fieldly home">
             <FieldlyLogo size="md" />
@@ -179,7 +182,7 @@ export default function HomePage() {
             return (
               <div
                 key={feat.title}
-                className="rounded-[26px] bg-white/95 dark:bg-[var(--bg-surface)] border border-white/80 dark:border-[var(--border-subtle)] p-6 sm:p-7 shadow-[0_14px_34px_-14px_rgba(24,48,86,0.16)] dark:shadow-[var(--shadow-card)] flex items-start gap-4"
+                className="rounded-[26px] bg-white/88 dark:bg-[var(--bg-surface)]/92 backdrop-blur-md border border-white/85 dark:border-[var(--border-subtle)] p-6 sm:p-7 shadow-[0_14px_34px_-14px_rgba(24,48,86,0.16)] dark:shadow-[var(--shadow-card)] flex items-start gap-4"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EEF3FA] dark:bg-[var(--bg-soft-blue)] text-[var(--text-primary)]">
                   <Icon className="h-6 w-6" strokeWidth={1.75} />
@@ -196,7 +199,7 @@ export default function HomePage() {
 
       {/* Interactive Product Preview Window (matches lower portion of homepage mockup) */}
       <section id="product-preview" className="max-w-7xl mx-auto px-5 sm:px-8 py-10">
-        <div className="rounded-[32px] bg-white/95 dark:bg-[var(--bg-surface)] border border-white dark:border-[var(--border-subtle)] shadow-[0_24px_60px_-20px_rgba(24,48,86,0.22)] dark:shadow-[var(--shadow-card)] overflow-hidden">
+        <div className="rounded-[32px] bg-white/90 dark:bg-[var(--bg-surface)]/94 backdrop-blur-md border border-white dark:border-[var(--border-subtle)] shadow-[0_24px_60px_-20px_rgba(24,48,86,0.22)] dark:shadow-[var(--shadow-card)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Preview Sidebar */}
             <div className="hidden lg:flex lg:col-span-3 flex-col bg-[#F5F8FD] dark:bg-[#080a0e] border-r border-[var(--border-subtle)] p-6">
@@ -383,7 +386,7 @@ export default function HomePage() {
 
       {/* Supplied Portrait Field Video Showcase Section */}
       <section id="field-video" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 py-14">
-        <div className="rounded-[32px] bg-white/90 dark:bg-[var(--bg-surface)] border border-white dark:border-[var(--border-subtle)] shadow-[0_18px_46px_-18px_rgba(24,48,86,0.18)] dark:shadow-[var(--shadow-card)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+        <div className="rounded-[32px] bg-white/88 dark:bg-[var(--bg-surface)]/94 backdrop-blur-md border border-white dark:border-[var(--border-subtle)] shadow-[0_18px_46px_-18px_rgba(24,48,86,0.18)] dark:shadow-[var(--shadow-card)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
           {/* Portrait 9:16 Video Frame — preserves exact 1080x1920 subject & aspect ratio */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-[270px] sm:w-[300px] aspect-[9/16] rounded-[36px] overflow-hidden border-[6px] border-[#111318] bg-[#DCE8F7] shadow-2xl">
@@ -513,7 +516,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer with Working Destinations */}
-      <footer className="border-t border-white/70 dark:border-[var(--border-subtle)] bg-white/70 dark:bg-[#080a0e]/90 backdrop-blur-md mt-8">
+      <footer className="border-t border-white/75 dark:border-[var(--border-subtle)] bg-white/78 dark:bg-[#080a0e]/85 backdrop-blur-md mt-8">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
           <div className="col-span-2">
             <FieldlyLogo size="md" />
@@ -558,6 +561,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
