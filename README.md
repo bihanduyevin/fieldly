@@ -29,10 +29,10 @@ Fieldly is an independent Next.js + TypeScript + Tailwind CSS + Supabase web app
    - Optional: `NEXT_PUBLIC_MAP_STYLE_URL` and `NEXT_PUBLIC_MAP_OFFLINE_ALLOWED`
 
 3. Apply version-controlled database migrations to your new Supabase project:
-   - `supabase/migrations/202612040001_fieldly_core.sql`
-   - `supabase/migrations/202612040002_fieldly_rls_and_rpcs.sql`
-   - `supabase/migrations/202612040003_harden_rpc_grants.sql`
-   - `supabase/migrations/202612040004_fix_projects_select_rls.sql`
+   - `supabase/migrations/20261204072932_fieldly_core.sql`
+   - `supabase/migrations/20261204073059_fieldly_rls_and_rpcs.sql`
+   - `supabase/migrations/20261204073411_fieldly_harden_rpc_grants.sql`
+   - `supabase/migrations/20261204083210_fieldly_fix_projects_select_rls.sql`
 
    Using Supabase CLI:
    ```bash
