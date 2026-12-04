@@ -37,8 +37,11 @@ describe("auth-urls helpers", () => {
     expect(sanitizeNextPath(null, "/reset-password")).toBe("/reset-password");
   });
 
-  it("formats OAuth cancellation and provider-disabled errors cleanly", () => {
+  it("formats OAuth cancellation, manual-linking, and provider-disabled errors cleanly", () => {
     expect(formatAuthProviderError("access_denied")).toContain("cancelled");
+    expect(formatAuthProviderError("Manual linking is disabled")).toContain(
+      "Enable Manual Linking"
+    );
     expect(formatAuthProviderError("Unsupported provider: provider is not enabled")).toContain(
       "not enabled"
     );

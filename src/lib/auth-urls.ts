@@ -112,6 +112,9 @@ export function formatAuthProviderError(rawError: string | null | undefined): st
   if (lower.includes("access_denied") || lower.includes("cancel")) {
     return "Google sign-in was cancelled. You can try again or sign in with email and password.";
   }
+  if (lower.includes("manual linking")) {
+    return "In-app account linking is disabled in Supabase Auth settings. Turn on 'Enable Manual Linking' in Supabase Authentication settings, or sign out and use 'Continue with Google' with your verified email.";
+  }
   if (lower.includes("unsupported provider") || lower.includes("provider is not enabled")) {
     return "Google sign-in is not enabled yet for this project. Use email and password, or enable Google in Supabase Authentication settings.";
   }
