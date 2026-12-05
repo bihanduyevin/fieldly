@@ -1,17 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ChevronRight,
-  ClipboardList,
-  Folder,
   Layers,
   Map as MapIcon,
   Pause,
   Play,
-  Plus,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -22,22 +19,25 @@ import {
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { HomepageBackground } from "@/components/HomepageBackground";
-import { StatusBadge, UserAvatar } from "@/components/StatusBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFieldly } from "@/context/FieldlyContext";
 
-const PREVIEW_POINTS = [
-  { top: "24%", left: "34%", label: "North Park Gate" },
-  { top: "48%", left: "58%", label: "Canal Promenade" },
-  { top: "68%", left: "26%", label: "West Lawn Canopy" },
-  { top: "36%", left: "74%", label: "Transit Hub Plaza" },
-  { top: "74%", left: "66%", label: "South Trailhead" },
-];
+const LaptopShowcase = dynamic(
+  () => import("@/components/laptop-demo/LaptopShowcase").then((m) => m.LaptopShowcase),
+  {
+    loading: () => (
+      <section id="product-preview" className="max-w-[1340px] mx-auto px-4 sm:px-8 py-12">
+        <div className="fieldly-card h-[620px] flex items-center justify-center text-sm text-[var(--text-secondary)]">
+          Loading interactive Fieldly workspace preview…
+        </div>
+      </section>
+    ),
+  }
+);
 
 export default function HomePage() {
   const router = useRouter();
   const { user, enterDemoWorkspace } = useFieldly();
-  const [previewTab, setPreviewTab] = useState<"overview" | "survey" | "map" | "data" | "team">("overview");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(true);
 
@@ -197,192 +197,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Interactive Product Preview Window (matches lower portion of homepage mockup) */}
-      <section id="product-preview" className="max-w-7xl mx-auto px-5 sm:px-8 py-10">
-        <div className="rounded-[32px] bg-white/90 dark:bg-[var(--bg-surface)]/94 backdrop-blur-md border border-white dark:border-[var(--border-subtle)] shadow-[0_24px_60px_-20px_rgba(24,48,86,0.22)] dark:shadow-[var(--shadow-card)] overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Preview Sidebar */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col bg-[#F5F8FD] dark:bg-[#080a0e] border-r border-[var(--border-subtle)] p-6">
-              <FieldlyLogo size="sm" />
-              <div className="mt-6 space-y-1.5 text-sm">
-                {[
-                  { id: "overview", label: "Projects", icon: Folder },
-                  { id: "survey", label: "Surveys", icon: ClipboardList },
-                  { id: "map", label: "Maps", icon: MapIcon },
-                  { id: "data", label: "Resources", icon: Layers },
-                ].map((nav) => {
-                  const Icon = nav.icon;
-                  const active = previewTab === nav.id;
-                  return (
-                    <button
-                      key={nav.id}
-                      type="button"
-                      onClick={() => setPreviewTab(nav.id as typeof previewTab)}
-                      className={`w-full flex items-center gap-3 rounded-2xl px-4 py-2.5 text-left font-medium transition ${
-                        active
-                          ? "bg-[var(--bg-soft-blue)] text-[var(--text-primary)] font-semibold"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      {nav.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Preview Main Pane */}
-            <div className="lg:col-span-9 p-5 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-                    Urban Green Spaces Study
-                  </h2>
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    {(["overview", "survey", "map", "data", "team"] as const).map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setPreviewTab(t)}
-                        className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize transition ${
-                          previewTab === t
-                            ? "bg-[var(--bg-soft-blue)] text-[var(--text-primary)]"
-                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex -space-x-2">
-                    <UserAvatar name="Amelia Bennett" size={32} />
-                    <UserAvatar name="Ravi Pratama" size={32} />
-                    <UserAvatar name="Tessa Laurent" size={32} />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleLaunchDemo}
-                    aria-label="Open live interactive workspace"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleLaunchDemo}
-                    className="fieldly-pill-btn px-5 py-2 text-xs"
-                  >
-                    Share project
-                  </button>
-                </div>
-              </div>
-
-              {/* Preview Body */}
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-5">
-                {/* Styled Icy-Blue Vector Map Canvas */}
-                <div className="md:col-span-7 relative rounded-2xl border border-[var(--border-subtle)] bg-[#E8F0FA] min-h-[260px] overflow-hidden">
-                  <svg
-                    viewBox="0 0 600 340"
-                    className="w-full h-full object-cover"
-                    aria-label="Interactive survey coverage preview map"
-                  >
-                    <rect width="600" height="340" fill="#EDF3FA" />
-                    {/* Parks */}
-                    <path d="M40 40 L170 30 L195 140 L70 165 Z" fill="#D5EDD9" />
-                    <path d="M410 175 L565 160 L580 310 L430 300 Z" fill="#D5EDD9" />
-                    {/* River */}
-                    <path
-                      d="M350 -10 C 330 85, 415 160, 390 250 C 375 300, 410 330, 445 360"
-                      stroke="#BDD6F2"
-                      strokeWidth="26"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    {/* Roads */}
-                    <g stroke="#FFFFFF" strokeWidth="4" fill="none">
-                      <path d="M0 95 L600 130" />
-                      <path d="M0 225 L600 190" />
-                      <path d="M135 0 L185 340" />
-                      <path d="M295 0 L265 340" />
-                      <path d="M485 0 L455 340" />
-                    </g>
-                  </svg>
-
-                  {/* Interactive Sample Markers */}
-                  {PREVIEW_POINTS.map((pt) => (
-                    <span
-                      key={pt.label}
-                      title={pt.label}
-                      style={{ top: pt.top, left: pt.left }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-[#3B7BE5] border-2 border-white shadow-md"
-                    />
-                  ))}
-                  <div className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#111318] shadow-xs">
-                    Sample Preview · {previewTab.toUpperCase()}
-                  </div>
-                </div>
-
-                {/* Right Cards (matches homepage mockup right side) */}
-                <div className="md:col-span-5 space-y-3">
-                  <button
-                    type="button"
-                    onClick={handleLaunchDemo}
-                    className="w-full text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 flex items-center justify-between gap-3 hover:border-[var(--accent-blue-soft)] transition"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
-                        <ClipboardList className="h-5 w-5 text-[var(--text-primary)]" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-bold text-[var(--text-primary)]">Field Survey</p>
-                        <p className="text-xs text-[var(--text-secondary)]">Parks and public spaces</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <StatusBadge status="published" label="Active" />
-                      <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleLaunchDemo}
-                    className="w-full text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 flex items-center justify-between gap-3 hover:border-[var(--accent-blue-soft)] transition"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
-                        <MapIcon className="h-5 w-5 text-[var(--text-primary)]" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-bold text-[var(--text-primary)]">Survey Responses</p>
-                        <p className="text-xs text-[var(--text-secondary)]">Sample dataset · CSV & GeoJSON</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
-                  </button>
-
-                  <div className="rounded-2xl bg-[var(--bg-soft-blue)] p-4 text-xs text-[var(--text-secondary)] space-y-2">
-                    <p className="font-bold text-[var(--text-primary)]">Built for real fieldwork</p>
-                    <p>
-                      Includes immutable survey versions, offline IndexedDB queue, traffic count sessions, consent-gated interviews, and live team maps.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleLaunchDemo}
-                      className="text-[var(--text-primary)] font-bold underline underline-offset-4"
-                    >
-                      Launch interactive workspace →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Interactive Laptop Showcase (Isolated Sample Workspace) */}
+      <LaptopShowcase isSignedIn={Boolean(user)} />
 
       {/* Supplied Portrait Field Video Showcase Section */}
       <section id="field-video" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 py-14">
@@ -470,23 +286,23 @@ export default function HomePage() {
               {[
                 {
                   icon: WifiOff,
-                  title: "Offline queue & idempotent sync",
-                  desc: "Save drafts, photos, and audio locally in IndexedDB with zero duplicate submissions.",
+                  title: "Offline capture & reliable sync",
+                  desc: "Save drafts, photos, and notes without signal and sync cleanly once reconnected, with no duplicate records.",
                 },
                 {
                   icon: ShieldCheck,
                   title: "Interview consent & privacy",
-                  desc: "Server-enforced GPS masking for interviews and private 90-second audio clips.",
+                  desc: "Require participant consent first, automatically hide interview locations, and keep audio recordings private.",
                 },
                 {
                   icon: Timer,
-                  title: "Shared traffic count sessions",
-                  desc: "Synchronized 3-second countdowns, directional tallies, and QA comparison mode.",
+                  title: "Live traffic count sessions",
+                  desc: "Tally vehicles by direction with live timers, coordinated multi-team sessions, and quality comparison checks.",
                 },
                 {
                   icon: Download,
-                  title: "QGIS-ready GeoJSON & CSV",
-                  desc: "Filter-aware exports with formula protection and clean EPSG:4326 spatial features.",
+                  title: "Spreadsheet & GIS exports",
+                  desc: "Download clean CSV tables and map-ready GeoJSON files directly for QGIS, spreadsheets, and reports.",
                 },
               ].map((cap) => {
                 const Icon = cap.icon;
@@ -521,7 +337,7 @@ export default function HomePage() {
           <div className="col-span-2">
             <FieldlyLogo size="md" />
             <p className="mt-3 text-xs text-[var(--text-secondary)] max-w-xs leading-relaxed">
-              Modern GIS and field-survey platform for designing versioned surveys, collecting offline insights, and mapping spatial data.
+              Modern GIS and field-survey platform for building flexible surveys, collecting offline insights, and mapping spatial data.
             </p>
           </div>
           <div>

@@ -76,6 +76,7 @@ export function SurveyMap({
   onPickLocation,
   onMarkerSelect,
   overlayGeoJson,
+  scrollZoom = true,
   className = "",
 }: {
   markers?: MapMarkerPoint[];
@@ -90,6 +91,7 @@ export function SurveyMap({
   onPickLocation?: (point: { lat: number; lon: number }) => void;
   onMarkerSelect?: (marker: MapMarkerPoint) => void;
   overlayGeoJson?: GeoJSON.FeatureCollection | null;
+  scrollZoom?: boolean;
   className?: string;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -123,6 +125,7 @@ export function SurveyMap({
           style: customStyle && basemap === "light" ? customStyle : buildRasterStyle(basemap),
           center: initialCenter,
           zoom: markers.length > 0 || selectedPin ? 12.6 : 11,
+          scrollZoom,
           attributionControl: { compact: true },
         });
 
