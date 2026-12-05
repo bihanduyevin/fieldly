@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Download, Map, Shield, WifiOff } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function ResourcesPage() {
   return (
@@ -11,16 +10,13 @@ export default function ResourcesPage() {
         <Link href="/">
           <FieldlyLogo size="md" />
         </Link>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to homepage
-          </Link>
-        </div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to homepage
+        </Link>
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-10 space-y-8">

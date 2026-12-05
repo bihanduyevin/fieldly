@@ -53,7 +53,7 @@ export function createFictionalDemoDataset(): DemoDataset {
     display_name: "Bihandu",
     bio: "Urban GIS researcher & field coordinator (Fictional Demo Account)",
     avatar_path: null,
-    appearance: "light",
+    appearance: "dark",
     google_linked: false,
     is_anonymous: false,
   };

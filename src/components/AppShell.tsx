@@ -24,7 +24,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FieldlyLogo } from "./FieldlyLogo";
-import { ThemeToggle } from "./ThemeToggle";
 import { UserAvatar } from "./StatusBadge";
 import { useFieldly } from "@/context/FieldlyContext";
 
@@ -306,9 +305,6 @@ export function AppShell({
                   )}
                 </button>
               )}
-
-              {/* Theme Switcher */}
-              <ThemeToggle />
 
               {/* Notifications Popover */}
               <div className="relative">

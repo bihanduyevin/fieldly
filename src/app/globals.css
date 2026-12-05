@@ -226,12 +226,12 @@ body {
   );
 }
 
-.fieldly-home-btn-primary:hover {
+.fieldly-home-btn-primary:hover:not(:disabled) {
   border-color: #ffffff;
   box-shadow: 0 14px 36px -10px rgba(249, 115, 22, 0.36);
 }
 
-.fieldly-home-btn-primary:hover::before {
+.fieldly-home-btn-primary:hover:not(:disabled)::before {
   opacity: 1;
 }
 
@@ -252,18 +252,24 @@ body {
   );
 }
 
-.fieldly-home-btn-secondary:hover {
+.fieldly-home-btn-secondary:hover:not(:disabled) {
   border-color: rgba(255, 255, 255, 0.48);
   background-color: rgba(16, 18, 24, 0.68);
 }
 
-.fieldly-home-btn-secondary:hover::before {
+.fieldly-home-btn-secondary:hover:not(:disabled)::before {
   opacity: 1;
 }
 
-.fieldly-home-btn-primary:active,
-.fieldly-home-btn-secondary:active {
+.fieldly-home-btn-primary:active:not(:disabled),
+.fieldly-home-btn-secondary:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+.fieldly-home-btn-primary:disabled,
+.fieldly-home-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .fieldly-pill-btn {

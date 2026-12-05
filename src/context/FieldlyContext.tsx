@@ -222,7 +222,7 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
   const [activities, setActivities] = useState<ActivityItem[]>([]);
   const [localDrafts, setLocalDrafts] = useState<LocalDraft[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [appearance, setAppearanceState] = useState<"light" | "dark" | "system">("system");
+  const [appearance, setAppearanceState] = useState<"light" | "dark" | "system">("dark");
   const hasExplicitThemeRef = useRef(false);
 
   const syncingRef = useRef(false);
@@ -251,7 +251,7 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  // Hydrate saved theme choice (defaults to device preference when no explicit choice is saved)
+  // Hydrate saved theme choice (defaults to Dark mode when no explicit choice is saved)
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
@@ -288,6 +288,7 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
     (a: "light" | "dark" | "system") => {
       hasExplicitThemeRef.current = true;
       setAppearanceState(a);
+      setUser((prev) => (prev ? { ...prev, appearance: a } : prev));
       try {
         localStorage.setItem("fieldly_appearance", a);
       } catch {
@@ -369,7 +370,7 @@ export function FieldlyProvider({ children }: { children: React.ReactNode }) {
       bio: prof?.bio ?? "",
       avatar_path: storedAvatarPath,
       avatar_url: resolvedAvatarUrl,
-      appearance: (prof?.appearance as UserProfile["appearance"]) ?? "light",
+      appearance: (prof?.appearance as UserProfile["appearance"]) ?? "dark",
       google_linked: providers.includes("google"),
       has_password: providers.includes("email"),
       auth_providers: providers,

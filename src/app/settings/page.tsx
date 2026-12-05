@@ -265,12 +265,17 @@ export default function SettingsPage() {
 
         {/* Appearance */}
         <section className="fieldly-card p-6 space-y-4">
-          <h2 className="text-lg font-bold">Appearance</h2>
+          <div>
+            <h2 className="text-lg font-bold">Appearance</h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Fieldly starts in Dark mode by default. Switch to Light or System anytime.
+            </p>
+          </div>
           <div className="grid grid-cols-3 gap-3">
             {(
               [
-                { id: "light", label: "Light", icon: Sun },
                 { id: "dark", label: "Dark", icon: Moon },
+                { id: "light", label: "Light", icon: Sun },
                 { id: "system", label: "System", icon: Monitor },
               ] as const
             ).map((opt) => {
@@ -280,11 +285,12 @@ export default function SettingsPage() {
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setAppearance(opt.id)}
                   className={`flex flex-col items-center gap-2 rounded-2xl border p-4 text-xs font-semibold transition ${
                     active
                       ? "bg-[var(--accent-pill)] text-[var(--bg-surface)] border-transparent"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                   }`}
                 >
                   <Icon className="h-5 w-5" />
