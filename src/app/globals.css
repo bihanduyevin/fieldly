@@ -280,3 +280,161 @@ body {
   border-top-color: #0b0e13 !important;
   border-bottom-color: #0b0e13 !important;
 }
+
+/* Hero Field-to-Map Pipeline & Living Topographic Contours keyframes */
+@keyframes fieldly-contour-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(3px, -2.5px, 0);
+    opacity: 0.88;
+  }
+}
+
+@keyframes fieldly-radar-ring {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes fieldly-radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fieldly-arc-draw {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+@keyframes fieldly-arc-packet {
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fieldly-pin-ripple {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fieldly-node-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes fieldly-card-enter {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fieldly-hero-contour {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fieldly-contour-drift 9s ease-in-out infinite;
+}
+
+.fieldly-hero-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fieldly-radar-ring 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.fieldly-hero-radar-sweep {
+  transform-origin: 292px 190px;
+  animation: fieldly-radar-sweep 9s linear infinite;
+}
+
+.fieldly-hero-arc-line {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 0;
+  animation: fieldly-arc-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fieldly-hero-arc-packet {
+  stroke-dasharray: 28 380;
+  stroke-dashoffset: 400;
+  animation: fieldly-arc-packet 1.05s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+}
+
+.fieldly-hero-pin-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fieldly-pin-ripple 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fieldly-hero-ambient-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fieldly-node-glow 4.6s ease-in-out infinite;
+}
+
+.fieldly-hero-card-enter {
+  animation: fieldly-card-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fieldly-hero-static .fieldly-hero-contour,
+.fieldly-hero-static .fieldly-hero-radar-ring,
+.fieldly-hero-static .fieldly-hero-radar-sweep,
+.fieldly-hero-static .fieldly-hero-arc-line,
+.fieldly-hero-static .fieldly-hero-arc-packet,
+.fieldly-hero-static .fieldly-hero-pin-ripple,
+.fieldly-hero-static .fieldly-hero-ambient-node,
+.fieldly-hero-static .fieldly-hero-card-enter {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+}
