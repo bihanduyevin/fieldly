@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
-import { HeroFieldMapAnimation } from "@/components/HeroFieldMapAnimation";
 import { HomepageBackground } from "@/components/HomepageBackground";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFieldly } from "@/context/FieldlyContext";
@@ -147,9 +146,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Interactive Field-to-Map Pipeline & Living Topographic Contours */}
+          {/* Standalone 3D Transparent Glass Map & Pin Artwork */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <HeroFieldMapAnimation reducedMotion={reducedMotion} />
+            <div className="relative w-full max-w-[580px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/hero-glass-map.jpg"
+                alt="Transparent 3D glass topographic map with a glowing location pin"
+                className="w-full h-auto object-contain fieldly-glass-blend drop-shadow-2xl select-none"
+              />
+            </div>
           </div>
         </div>
 
