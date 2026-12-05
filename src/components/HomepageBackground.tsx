@@ -5,10 +5,10 @@ import React, { useEffect, useRef, useState } from "react";
 /**
  * Full-viewport fixed background video strictly scoped to the Fieldly homepage.
  * - Single persistent <video> element (muted, looped, playsInline, no audio stream).
- * - Never reloads or restarts when switching Light <-> Dark themes (styled purely via CSS).
- * - Renders matching static poster underneath for instant first paint, reduced motion,
+ * - Completely theme-independent: sits at z-[3] with an opaque black base, above the
+ *   dark-mode .fieldly-starfield (z-[2]) and beneath foreground homepage content (z-10).
+ * - Renders matching first-frame poster underneath for instant first paint, reduced motion,
  *   or graceful fallback if autoplay is blocked or playback fails.
- * - Sits at z-[1], beneath .fieldly-starfield (z-[2]) and all foreground content (z-10).
  */
 export function HomepageBackground() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -59,12 +59,12 @@ export function HomepageBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[1] overflow-hidden pointer-events-none select-none"
+      className="fixed inset-0 z-[3] overflow-hidden pointer-events-none select-none bg-black"
     >
-      {/* Matching static poster fallback (always rendered underneath for zero-blank paint & reduced-motion) */}
+      {/* Matching static poster fallback (always rendered underneath for instant first paint & reduced-motion) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/media/home-gradient-poster.jpg"
+        src="/media/home-bg-poster.jpg"
         alt=""
         className="fieldly-home-bg-media absolute inset-0 h-full w-full object-cover"
       />
@@ -72,20 +72,20 @@ export function HomepageBackground() {
       {showVideo && (
         <video
           ref={videoRef}
-          src="/media/home-gradient-bg.mp4"
-          poster="/media/home-gradient-poster.jpg"
+          src="/media/home-bg-video.mp4"
+          poster="/media/home-bg-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
           onError={() => setVideoUnavailable(true)}
           className="fieldly-home-bg-media absolute inset-0 h-full w-full object-cover"
         />
       )}
 
-      {/* Theme-aware atmospheric veil (soft icy wash in light mode, deep-black with faint blue highlights in dark mode) */}
+      {/* Subtle, theme-independent readability scrim */}
       <div className="fieldly-home-bg-overlay absolute inset-0" />
     </div>
   );

@@ -2,6 +2,7 @@ import React from "react";
 
 interface DeveloperCreditProps {
   variant?: "footer" | "auth" | "about";
+  forceTone?: "light" | "dark";
   className?: string;
 }
 
@@ -9,7 +10,11 @@ interface DeveloperCreditProps {
  * Shared Atom Interactives developer attribution component.
  * Preserves the original 1:1 square logo mark on a crisp dark tile without stretching or redrawing.
  */
-export function DeveloperCredit({ variant = "auth", className = "" }: DeveloperCreditProps) {
+export function DeveloperCredit({
+  variant = "auth",
+  forceTone,
+  className = "",
+}: DeveloperCreditProps) {
   if (variant === "about") {
     return (
       <div
@@ -36,13 +41,25 @@ export function DeveloperCredit({ variant = "auth", className = "" }: DeveloperC
   }
 
   const isFooter = variant === "footer";
+  const textToneClass =
+    forceTone === "dark"
+      ? "text-white/70"
+      : forceTone === "light"
+        ? "text-[#606a78]"
+        : "text-[var(--text-secondary)]";
+  const ringToneClass =
+    forceTone === "dark"
+      ? "ring-white/20"
+      : forceTone === "light"
+        ? "ring-black/15"
+        : "ring-black/15 dark:ring-white/20";
 
   return (
     <div
-      className={`inline-flex items-center gap-2.5 text-xs text-[var(--text-secondary)] ${className}`}
+      className={`inline-flex items-center gap-2.5 text-xs ${textToneClass} ${className}`}
     >
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-0.5 ring-1 ring-black/15 dark:ring-white/20 ${
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black p-0.5 ring-1 ${ringToneClass} ${
           isFooter ? "h-6 w-6" : "h-6 w-6"
         }`}
       >
