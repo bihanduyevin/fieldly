@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: "Fieldly — GIS & Field Surveys",
     short_name: "Fieldly",
     description:
@@ -12,6 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "any",
     background_color: "#000000",
     theme_color: "#000000",
+    categories: ["productivity", "utilities", "navigation"],
     icons: [
       {
         src: "/icons/icon-192.png",
