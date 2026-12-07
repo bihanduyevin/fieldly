@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
+import { InstallAppSettingsCard } from "@/components/InstallAppButton";
 import { UserAvatar } from "@/components/StatusBadge";
 import { useFieldly } from "@/context/FieldlyContext";
 
@@ -300,6 +301,9 @@ export default function SettingsPage() {
             })}
           </div>
         </section>
+
+        {/* Install Fieldly App (PWA) */}
+        <InstallAppSettingsCard />
 
         {/* Security & Connected Accounts */}
         <section className="fieldly-card p-6 space-y-4">

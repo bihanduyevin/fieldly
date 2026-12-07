@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { FieldlyProvider } from "@/context/FieldlyContext";
+import { PwaProvider } from "@/components/PwaProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -13,7 +14,12 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Fieldly — Better data. Out in the field.",
   description:
-    "Plan location-aware surveys, collect offline field insights and interviews, and map GIS data with your team.",
+    "Plan location-aware surveys, collect offline field insights, and map GIS data with your team.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Fieldly",
+  },
 };
 
 export const viewport: Viewport = {
@@ -39,7 +45,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased selection:bg-[#DCE8F7] selection:text-[#111318] dark:selection:bg-[#1e3a5f] dark:selection:text-[#f5f7fb]">
         <div className="fieldly-starfield" aria-hidden="true" />
-        <FieldlyProvider>{children}</FieldlyProvider>
+        <PwaProvider>
+          <FieldlyProvider>{children}</FieldlyProvider>
+        </PwaProvider>
       </body>
     </html>
   );

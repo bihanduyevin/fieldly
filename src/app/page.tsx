@@ -7,6 +7,7 @@ import { Layers, Map as MapIcon, Smartphone, Sparkles } from "lucide-react";
 import { FieldlyLogo } from "@/components/FieldlyLogo";
 import { DeveloperCredit } from "@/components/DeveloperCredit";
 import { HomepageBackground } from "@/components/HomepageBackground";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import { useFieldly } from "@/context/FieldlyContext";
 
 function handleButtonPointerMove(event: React.PointerEvent<HTMLElement>) {
@@ -131,6 +132,15 @@ export default function HomePage() {
                   <Sparkles className="h-3.5 w-3.5 text-[#FDBA74]" />
                   Try interactive demo workspace
                 </button>
+                <InstallAppButton
+                  variant="homepage-link"
+                  label="Install app (Mobile & PC)"
+                  prefix={
+                    <span aria-hidden="true" className="hidden sm:inline text-white/40">
+                      ·
+                    </span>
+                  }
+                />
               </div>
             </div>
 
@@ -210,6 +220,7 @@ export default function HomePage() {
                 <li><Link href="/login" className="hover:text-white transition">Log in</Link></li>
                 <li><Link href="/register" className="hover:text-white transition">Get started</Link></li>
                 <li><Link href="/forgot-password" className="hover:text-white transition">Password recovery</Link></li>
+                <li><InstallAppButton variant="homepage-footer" label="Install app (Mobile & PC)" /></li>
               </ul>
             </div>
           </div>
