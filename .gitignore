@@ -18,6 +18,8 @@ supabase/.branches/
 !.env.example
 *.pem
 *.key
+*.keystore
+*.jks
 *.p12
 *.pfx
 *credentials*.json
