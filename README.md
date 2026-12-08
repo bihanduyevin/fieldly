@@ -5,6 +5,7 @@
 Fieldly is a Next.js + TypeScript + Tailwind CSS + Supabase web and Progressive Web App (PWA) for planning versioned GIS field surveys, collecting offline geotagged data and consent-gated interviews, running synchronized multi-team traffic count sessions, and exporting QGIS-ready GeoJSON and CSV datasets.
 
 *Developed by Atom Interactives.*
+**Tech Stack**
 
 ## Core Features
 
